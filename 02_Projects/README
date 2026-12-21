@@ -5,15 +5,6 @@ This directory contains the proposed laboratory protocols, hardware specificatio
 Unlike the Library directory (which contains theoretical derivations), this directory focuses on physical falsification.
 
 ================================================================================
-ACTIVE PROPOSALS
-================================================================================
-
-1. The Geometric Observer (Exp_01)
-   Status: Proposal / Budgeting
-   Objective: To determine if a passive, non-orientable spatial geometry (a Möbius cavity) can induce wavefunction collapse in a double-slit experiment without active detection.
-   Key Hypothesis: Vacuum shear stress acts as a mechanical observer.
-
-================================================================================
 DATA & CODE
 ================================================================================
 
