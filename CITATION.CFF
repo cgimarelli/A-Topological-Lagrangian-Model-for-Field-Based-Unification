@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this research library or verification code, please cite it using the metadata below."
+type: dataset
+title: "A Topological Lagrangian Model for Field-Based Unification"
+version: "v2"
+date-released: 2027-01-01
+license: MIT
+repository-code: "https://github.com/cgimarelli/A-Topological-Lagrangian-Model-for-Field-Based-Unification"
+url: "https://zenodo.org/records/18056725"
+doi: 10.5281/zenodo.18056725
+authors:
+  - family-names: "Gimarelli"
+    given-names: "C. R."
+    orcid: "https://orcid.org/0009-0001-0674-4751"
