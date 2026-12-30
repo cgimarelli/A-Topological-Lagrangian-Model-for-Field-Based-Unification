@@ -1,4 +1,4 @@
-# Applied Projects & Experimental Protocols — TLM (`02_Projects`)
+# Applied Projects & Experimental Protocols
 
 [![Directory: Applied Projects](https://img.shields.io/badge/02__Projects-Applied_Tools_%26_Experiments-1e40af?style=flat-square)](#project-directory-index)
 [![Live App: TLM Research Explorer](https://img.shields.io/badge/Live_App-TLM_Research_Explorer-1e40af?style=flat-square&logo=vercel&logoColor=white)](https://tlm-research-explorer.vercel.app/)
