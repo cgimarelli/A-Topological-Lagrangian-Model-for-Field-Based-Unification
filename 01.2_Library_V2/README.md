@@ -3,7 +3,7 @@
 [![Status: Coming Soon](https://img.shields.io/badge/01__Library_v2-Coming_Soon_(Friday,_Jan_1,_2027)-00f2ff?style=flat-square)](#01_library-v2-architecture-index)
 [![Zenodo](https://img.shields.io/badge/Zenodo-Record_18056725-1e40af?style=flat-square)](https://zenodo.org/records/18056725)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--0674--4751-a6ce39?style=flat-square)](https://orcid.org/0009-0001-0674-4751)
-[![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](../LICENSE)
 
 **Author:** C. R. Gimarelli (*Independent Researcher*)  
 **Repository:** Central Research Database for the Topological Lagrangian Model (TLM)
