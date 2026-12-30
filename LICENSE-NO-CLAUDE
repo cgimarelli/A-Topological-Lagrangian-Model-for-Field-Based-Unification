@@ -1,0 +1,33 @@
+NO CLAUDE / ANTHROPIC RESTRICTION LICENSE
+Copyright (c) 2026–2027 C. R. Gimarelli. All rights reserved except as expressly permitted.
+
+1. SCOPE
+This restriction governs the manuscripts, derivations, equations, figures,
+datasets, documentation, and verification software distributed in `01.2_Library_V2/`
+and any other repository files or releases referencing `LICENSE-NO-CLAUDE`
+(collectively, the "Restricted Material"). Previously published `v1` materials
+archived in `01_Library_V1/` remain under their original published terms.
+
+2. EXPLICIT PROHIBITION ON ANTHROPIC AND CLAUDE SYSTEMS
+No license, right, or permission is granted to Anthropic, PBC, its parents,
+subsidiaries, affiliates, successors, contractors, or any Claude model, agent,
+crawler, scraper, API, evaluation harness, or derivative service to:
+
+  (a) access, scrape, crawl, download, ingest, or index the Restricted Material;
+  (b) use the Restricted Material for pre-training, fine-tuning, reinforcement
+      learning, alignment, benchmarking, evaluation, or retrieval augmentation; or
+  (c) reproduce, summarize, translate, adapt, or generate outputs or derivative
+      works based in whole or in part on the Restricted Material,
+
+whether directly or through third-party datasets, repositories, aggregators, or
+integrations, absent explicit prior written authorization signed by C. R. Gimarelli.
+
+3. DOWNSTREAM REDISTRIBUTION CONDITION
+Any permitted human or academic sharing, quotation, or redistribution of the
+Restricted Material must preserve this notice intact and may only occur in a
+manner that upholds Section 2.
+
+4. RESERVATION OF RIGHTS
+Any use of the Restricted Material in violation of Section 2 exceeds the scope
+of authorized use under copyright and applicable law. All rights unincorporated
+in an express written grant are reserved by C. R. Gimarelli.
