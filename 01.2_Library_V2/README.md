@@ -8,6 +8,7 @@
 
 **Author:** C. R. Gimarelli (*Independent Researcher*)  
 **Repository:** Central Research Database for the Topological Lagrangian Model (TLM)
+**DOI:** 10.5281/zenodo.25875952
 
 > ### Coming Soon — `01_Library v2` Full Release This Friday!
 > The consolidated **Library v2** archive—featuring **8 unified research papers** and **8 companion Python verification and figure-generation suites**—is scheduled to post in full on **Friday, January 1, 2027**. Complete synopses of every manuscript and computational audit suite appear below.
