@@ -1,4 +1,4 @@
-# Mathematical Python Audits — A Topological Lagrangian Model for Field-Based Unification v2
+# Mathematical Python Audits
 
 This directory contains the deterministic Python verification and figure-generation suites accompanying Papers 1–9 of **A Topological Lagrangian Model for Field-Based Unification v2**.
 
