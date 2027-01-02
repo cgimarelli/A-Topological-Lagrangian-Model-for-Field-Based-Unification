@@ -32,7 +32,7 @@ Clicking any Engine, Benchmark, Falsifiable Test, or **Open Verification Lab** l
 6. **Cored Wake & Bounce:** Core-radius slope explorer for dark-matter wakes alongside SI Einstein–Cartan spin-torsion bounce diagnostics.
 
 ## Running Locally
-
+ 
 Open `TLM_Illustrated_Atlas.html` directly in any modern browser.
 
 ## Links & License
