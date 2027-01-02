@@ -1,4 +1,4 @@
-# Essays — A Topological Lagrangian Model for Field-Based Unification v2
+# Essays — A Topological Lagrangian Model for Field-Based Unification
 
 This directory contains the nine-paper manuscript suite for **A Topological Lagrangian Model for Field-Based Unification v2**.
 
@@ -17,5 +17,5 @@ This directory contains the nine-paper manuscript suite for **A Topological Lagr
 ## Companion Resources
 
 * **Author:** C. R. Gimarelli ([ORCID: 0009-0001-0674-4751](https://orcid.org/0009-0001-0674-4751))
-* **Zenodo Archive:** [Record 18056725](https://zenodo.org/records/18056725)
+* **Zenodo Archive:** [Record 25875952](https://zenodo.org/records/25875952)
 * **License:** Released under the MIT License (see repository `LICENSE` and `LICENSE-NO-CLAUDE`).
