@@ -31,4 +31,4 @@ The **TLM Research Explorer** brings together all nine consolidated v2 manuscrip
 * **Live Application:** [tlm-research-explorer.vercel.app](https://tlm-research-explorer.vercel.app/)
 * **Author:** C. R. Gimarelli ([ORCID: 0009-0001-0674-4751](https://orcid.org/0009-0001-0674-4751))
 * **Zenodo Archive:** [Record 18056725](https://zenodo.org/records/18056725)
-* **License:** Released under the MIT License (see repository `LICENSE` and `LICENSE-NO-CLAUDE`).
+* **License:** Released under the MIT License (see repository `LICENSE` and `LICENSE-NO-CLAUDE`). 
