@@ -1,6 +1,6 @@
 # A Topological Lagrangian Model for Field-Based Unification v2
 
-[![Zenodo](https://img.shields.io/badge/Zenodo-Record_18056725-1e40af?style=flat-square)](https://zenodo.org/records/18056725)
+[![Zenodo](https://img.shields.io/badge/Zenodo-Record_25875952-1e40af?style=flat-square)](https://zenodo.org/records/25875952)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--0674--4751-a6ce39?style=flat-square)](https://orcid.org/0009-0001-0674-4751)
 [![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](../LICENSE)
 [![AI Policy: No Claude](https://img.shields.io/badge/Restriction-No_Claude-1e40af?style=flat-square)](../LICENSE-NO-CLAUDE)
@@ -13,7 +13,6 @@
 **Repository:** Central Research Database for the Topological Lagrangian Model (TLM)
 **DOI:** 10.5281/zenodo.25875952
 
-> ### Coming Soon — `01_Library v2` Full Release This Friday!
 > The consolidated **Library v2** archive—featuring **8 unified research papers** and **8 companion Python verification and figure-generation suites**—is scheduled to post in full on **Friday, January 1, 2027**. Complete synopses of every manuscript and computational audit suite appear below.
 
 ---
