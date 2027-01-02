@@ -59,14 +59,16 @@ Explore the complete TLM research ecosystem directly in your browser at **[tlm-r
 
 | # | Paper Title | Consolidated Scope | Companion Python Suite | Visuals | Release Status |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| **1** | **A Topological Lagrangian Model for Field-Based Unification v2** | Master Action, Core Theorems & 5-Sector Benchmarks | `1-tlm_main_paper_audit_and_figures.py` | 5 Figures | Coming Soon (Fri) |
-| **2** | **The Unified Action and Master Lagrangian v2** | Essays 3, 5, 6, 11, 12, 13 | `2-tlm_essay_2_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
-| **3** | **Foundational Spacetime, Symmetries, and Quantum Mechanics v2** | Essays 1, 2, 4, 7 | `3-tlm_essay_3_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
-| **4** | **Electromagnetism and Fundamental Constants v2** | Essay 22 & Cross-Paper Constants Registry | `4-tlm_essay_4_audits_and_figures.py` | 3 Figures | Coming Soon (Fri) |
+| **1** | **A Topological Lagrangian Model for Field-Based Unification v2** | Master Action, Core Theorems & 5-Sector Benchmarks | `tlm_main_paper_audit_and_figures.py` | 5 Figures | Coming Soon (Fri) |
+| **2** | **The Unified Action and Master Lagrangian v2** | Essays 3, 5, 6, 11, 12, 13 | `tlm_essay_2_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
+| **3** | **Foundational Spacetime, Symmetries, and Quantum Mechanics v2** | Essays 1, 2, 4, 7 | `tlm_essay_3_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
+| **4** | **Electromagnetism and Fundamental Constants v2** | Essay 22 & Cross-Paper Constants Registry | `tlm_essay_4_audits_and_figures.py` | 3 Figures | Coming Soon (Fri) |
 | **5** | **Particle Masses, The Higgs Sector and Hadronic Physics v2** | Essays 8, 9, 10, 14, 15, 16, 17, 18, 23, 24 | `5-tlm_essay_5_audits_and_figures.py` | 6 Figures + Anim | Coming Soon (Fri) |
-| **6** | **Atomic and Spectroscopic Sector v2** | Essays 19 & 27 | `6-tlm_essay_6_audits_and_figures.py` | 4 Figures | Coming Soon (Fri) |
-| **7** | **Cosmology, Dark Sector, and The Universal N25 Stack v2** | Essays 20, 21, 25, 26 | `7-tlm_essay_7_audit_and_figures.py` | 4 Figures | Coming Soon (Fri) |
+| **6** | **Atomic and Spectroscopic Sector v2** | Essays 19 & 27 | `tlm_essay_6_audits_and_figures.py` | 4 Figures | Coming Soon (Fri) |
+| **7** | **Cosmology, Dark Sector, and The Universal N25 Stack v2** | Essays 20, 21, 25, 26 | `tlm_essay_7_audit_and_figures.py` | 4 Figures | Coming Soon (Fri) |
 | **8** | **Ontological, Dynamical, and Emergent Resolution of Fundamental Physics v2** | Cross-Tier Theoretical & Empirical Synthesis | `tlm_suite_essay_8_audit_and_figures.py` + `tlm_cross_paper_latex_math_audit.py` | 15 Figures | Coming Soon (Fri) |
+| **9** | **Derivations v2** | Derivations on the TLM | `tlm_derivations_audit.py` | 11 derivations | Coming Soon (Fri) |
+
 
 ---
 
