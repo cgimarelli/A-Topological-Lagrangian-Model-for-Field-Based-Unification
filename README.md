@@ -1,6 +1,6 @@
 # A Topological Lagrangian Model for Field-Based Unification
 
-[![Zenodo](https://img.shields.io/badge/Zenodo-Record_18056725-1e40af?style=flat-square)](https://zenodo.org/records/18056725)
+[![Zenodo](https://img.shields.io/badge/Zenodo-Record_25875952-1e40af?style=flat-square)](https://zenodo.org/records/25875952)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--0674--4751-a6ce39?style=flat-square)](https://orcid.org/0009-0001-0674-4751)
 [![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](./LICENSE)
 [![V1 Archive: CC BY 4.0](https://img.shields.io/badge/V1_Archive-CC_BY_4.0-lightgrey?style=flat-square)](./LICENSE)
@@ -14,7 +14,6 @@
 **Repository:** Central Research Database for the Topological Lagrangian Model (TLM)    **DOI:** 10.5281/zenodo.25875952  
 **Interactive Web Platform:** [tlm-research-explorer.vercel.app](https://tlm-research-explorer.vercel.app/)
 
-> ### Upcoming Release — `01.2_Library_V2` Full Archive Posting Friday, January 1, 2027
 > The consolidated **Library v2** archive—featuring **8 unified research papers**, **high-resolution 300 dpi visual atlases**, and **companion Python verification and figure-generation suites**—is scheduled to post in full inside [`01.2_Library_V2/`](./01.2_Library_V2) on **Friday, January 1, 2027**. Meanwhile, you can explore the interactive paper catalog, equation and symbol explainers, visual galleries, and audit architecture live in the **[TLM Research Explorer](https://tlm-research-explorer.vercel.app/)**.
 
 ---
@@ -47,7 +46,7 @@ Explore the complete TLM research ecosystem directly in your browser at **[tlm-r
 
 | Directory / File | Scope & Contents | Status |
 | :--- | :--- | :---: |
-| **[`01.2_Library_V2/`](./01.2_Library_V2)** | **TLM Library v2:** 8 consolidated research papers, 300 dpi dark-theme figures, and companion Python verification suites ([view full v2 architecture & synopses](./01.2_Library_V2/README.md)) | Full Upload: Fri, Jan 1, 2027 |
+| **[`01.2_Library_V2/`](./01.2_Library_V2)** | **TLM Library v2:** 8 consolidated research papers, 300 dpi dark-theme figures, and companion Python verification suites ([view full v2 architecture & synopses](./01.2_Library_V2/README.md)) | Uploaded: Fri, Jan 1, 2027 |
 | **[`01_Library_V1/`](./01_Library_V1)** | **TLM Library v1:** Original primary manuscript, 27 foundational sector essays (`Essays/`), primary paper summaries (`Primary Paper/`), figures (`Figures/`), and original research logs (`Original Research/`) | Archived & Live |
 | **[`02_Projects/`](./02_Projects)** | **Applied Projects:** Applied TLM engineering, simulation, and interactive experimental software (including LIGHTSABER and Keyboard Version modules) | Active |
 | **[`CITATION.cff`](./CITATION.cff)** | Machine-readable repository citation metadata (powers GitHub's *Cite this repository* button) | Active |
@@ -59,17 +58,17 @@ Explore the complete TLM research ecosystem directly in your browser at **[tlm-r
 
 *Full manuscript and Python verification synopses are documented in [`01.2_Library_V2/README.md`](./01.2_Library_V2/README.md).*
 
-| # | Paper Title | Consolidated Scope | Companion Python Suite | Visuals | Release Status |
-| :-: | :--- | :--- | :--- | :-: | :---: |
-| **1** | **A Topological Lagrangian Model for Field-Based Unification v2** | Master Action, Core Theorems & 5-Sector Benchmarks | `tlm_main_paper_audit_and_figures.py` | 5 Figures | Coming Soon (Fri) |
-| **2** | **The Unified Action and Master Lagrangian v2** | Essays 3, 5, 6, 11, 12, 13 | `tlm_essay_2_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
-| **3** | **Foundational Spacetime, Symmetries, and Quantum Mechanics v2** | Essays 1, 2, 4, 7 | `tlm_essay_3_audit_and_figures.py` | 3 Figures | Coming Soon (Fri) |
-| **4** | **Electromagnetism and Fundamental Constants v2** | Essay 22 & Cross-Paper Constants Registry | `tlm_essay_4_audits_and_figures.py` | 3 Figures | Coming Soon (Fri) |
-| **5** | **Particle Masses, The Higgs Sector and Hadronic Physics v2** | Essays 8, 9, 10, 14, 15, 16, 17, 18, 23, 24 | `5-tlm_essay_5_audits_and_figures.py` | 6 Figures + Anim | Coming Soon (Fri) |
+| # | Paper Title | Consolidated Scope | Companion Python Suite | Visuals |
+| :-: | :--- | :--- | :--- | :-: |
+| **1** | **A Topological Lagrangian Model for Field-Based Unification v2** | Master Action, Core Theorems & 5-Sector Benchmarks | `tlm_main_paper_audit_and_figures.py` | 5 Figures |
+| **2** | **The Unified Action and Master Lagrangian v2** | Essays 3, 5, 6, 11, 12, 13 | `tlm_essay_2_audit_and_figures.py` | 3 Figures | 
+| **3** | **Foundational Spacetime, Symmetries, and Quantum Mechanics v2** | Essays 1, 2, 4, 7 | `tlm_essay_3_audit_and_figures.py` | 3 Figures |
+| **4** | **Electromagnetism and Fundamental Constants v2** | Essay 22 & Cross-Paper Constants Registry | `tlm_essay_4_audits_and_figures.py` | 3 Figures |
+| **5** | **Particle Masses, The Higgs Sector and Hadronic Physics v2** | Essays 8, 9, 10, 14, 15, 16, 17, 18, 23, 24 | `5-tlm_essay_5_audits_and_figures.py` | 6 Figures + Anim | 
 | **6** | **Atomic and Spectroscopic Sector v2** | Essays 19 & 27 | `tlm_essay_6_audits_and_figures.py` | 4 Figures | Coming Soon (Fri) |
-| **7** | **Cosmology, Dark Sector, and The Universal N25 Stack v2** | Essays 20, 21, 25, 26 | `tlm_essay_7_audit_and_figures.py` | 4 Figures | Coming Soon (Fri) |
-| **8** | **Ontological, Dynamical, and Emergent Resolution of Fundamental Physics v2** | Cross-Tier Theoretical & Empirical Synthesis | `tlm_suite_essay_8_audit_and_figures.py` + `tlm_cross_paper_latex_math_audit.py` | 15 Figures | Coming Soon (Fri) |
-| **9** | **Derivations v2** | Derivations on the TLM | `tlm_derivations_audit.py` | 11 derivations | Coming Soon (Fri) |
+| **7** | **Cosmology, Dark Sector, and The Universal N25 Stack v2** | Essays 20, 21, 25, 26 | `tlm_essay_7_audit_and_figures.py` | 4 Figures |
+| **8** | **Ontological, Dynamical, and Emergent Resolution of Fundamental Physics v2** | Cross-Tier Theoretical & Empirical Synthesis | `tlm_suite_essay_8_audit_and_figures.py` + `tlm_cross_paper_latex_math_audit.py` | 15 Figures |
+| **9** | **Derivations v2** | Derivations on the TLM | `tlm_derivations_audit.py` | 11 derivations |
 
 
 ---
