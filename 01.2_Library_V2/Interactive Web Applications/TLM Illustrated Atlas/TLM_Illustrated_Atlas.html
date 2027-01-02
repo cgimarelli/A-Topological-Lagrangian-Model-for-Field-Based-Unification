@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topological Lagrangian Model: Illustrated Atlas</title>
+  <style>
+    /* =========================================================================
+       TLM ILLUSTRATED ATLAS — ZERO-DEPENDENCY DARK SCIENTIFIC POSTER CSS
+       Palette: Deep Space #03050a, Obsidian Glass #080d18 / #0c1424,
+       Cyan #00f2ff, Emerald #00ff99, Magenta #ff00aa, Gold #facc15, Violet #a855f7
+    ========================================================================= */
+    :root {
+      --bg-0: #03050a;
+      --bg-1: #080d18;
+      --glass: rgba(12, 20, 36, 0.86);
+      --glass-solid: #080d18;
+      --border: rgba(30, 41, 59, 0.92);
+      --border-hi: rgba(71, 85, 105, 0.95);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00f2ff;
+      --emerald: #00ff99;
+      --magenta: #ff00aa;
+      --gold: #facc15;
+      --violet: #a855f7;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 62% 36% at 16% 6%, rgba(0, 242, 255, 0.08), transparent 65%),
+        radial-gradient(ellipse 52% 34% at 84% 38%, rgba(255, 0, 170, 0.07), transparent 65%),
+        radial-gradient(ellipse 56% 38% at 50% 92%, rgba(0, 255, 153, 0.06), transparent 65%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .poster-wrap {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 0 18px 56px;
+    }
+
+    /* ==================== TOP COMPACT HEADER ==================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(3, 5, 10, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.88);
+    }
+
+    .header-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.75vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--emerald), var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-solid);
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active-plain {
+      background: rgba(0, 242, 255, 0.16);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(0, 242, 255, 0.45);
+    }
+
+    .mode-btn.active-formula {
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45);
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--glass-solid);
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover { border-color: var(--cyan); color: #ffffff; }
+
+    .action-btn.lab-primary {
+      border-color: rgba(0, 242, 255, 0.5);
+      background: linear-gradient(90deg, rgba(0, 242, 255, 0.18), rgba(255, 0, 170, 0.16));
+      color: #ffffff;
+    }
+
+    .action-btn.lab-primary:hover {
+      box-shadow: 0 0 18px rgba(0, 242, 255, 0.32);
+    }
+
+    /* ==================== 61-ORDER LOGARITHMIC SCALE RIBBON ==================== */
+    .ribbon-card {
+      margin-top: 16px;
+      padding: 13px 16px 15px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .ribbon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .ribbon-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .spectrum-bar-track {
+      position: relative;
+      height: 16px;
+      margin: 0 2% 9px;
+      display: flex;
+      align-items: center;
+    }
+
+    .spectrum-bar {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #01579b, #00f2ff, #00ff99, #facc15, #e65100, #ff00aa, #a855f7, #ffffff);
+      overflow: hidden;
+      box-shadow: 0 0 14px rgba(0, 242, 255, 0.3);
+    }
+
+    .spectrum-sweep {
+      position: absolute;
+      top: 0;
+      left: -20%;
+      width: 20%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #ffffff, transparent);
+      animation: sweepGlow 4.4s linear infinite;
+    }
+
+    @keyframes sweepGlow { from { left: -20%; } to { left: 100%; } }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .ms-btn {
+      background: rgba(3, 5, 10, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ms-btn:hover, .ms-btn.active {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 242, 255, 0.26);
+    }
+
+    .ms-exp {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .ms-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* ==================== PIPELINE STAGE & FIBER-OPTIC CONDUITS ==================== */
+    .pipeline-stage {
+      position: relative;
+      margin-top: 26px;
+    }
+
+    #conduit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .conduit-base {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+
+    .conduit-pulse {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 5 22;
+      animation: pulseTravel 2.5s linear infinite;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+
+    @keyframes pulseTravel { from { stroke-dashoffset: 54; } to { stroke-dashoffset: 0; } }
+
+    .tiers-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tier-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tier-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tier-header h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .tier-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ==================== SHARED 90% ILLUSTRATIVE CARD ==================== */
+    .atlas-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  opacity 0.22s ease,
+                  filter 0.22s ease;
+    }
+
+    .atlas-card:hover, .atlas-card:focus-visible {
+      transform: translateY(-4px);
+      outline: none;
+    }
+
+    .atlas-card.dimmed { opacity: 0.22; filter: saturate(0.45); }
+    .atlas-card.lit { opacity: 1 !important; filter: saturate(1.12) !important; }
+
+    .canvas-wrap {
+      width: 100%;
+      position: relative;
+      background: #03050a;
+    }
+
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-foot {
+      padding: 9px 13px 11px;
+      border-top: 1px solid rgba(30, 41, 59, 0.85);
+      background: rgba(3, 5, 10, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-foot-left { min-width: 0; }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      margin: 1px 0 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* TIER 1: 3-column wide hero cards, 235px canvases */
+    .tier1-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .root-card .canvas-wrap { height: 235px; }
+    .root-card:hover, .root-card.lit {
+      border-color: rgba(0, 242, 255, 0.88);
+      box-shadow: 0 0 28px rgba(0, 242, 255, 0.24);
+    }
+
+    /* TIER 2: 3x2 grid, 215px canvases */
+    .tier2-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .engine-card .canvas-wrap { height: 215px; }
+    .engine-card:hover, .engine-card.lit {
+      border-color: rgba(250, 204, 21, 0.88);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.22);
+    }
+
+    /* TIER 3: All 14 Benchmarks, 215px canvases */
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .f-btn {
+      border: 1px solid var(--border);
+      background: var(--glass-solid);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .f-btn:hover { color: #ffffff; border-color: var(--border-hi); }
+    .f-btn.f-all.active { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.5); }
+    .f-btn.f-onto.active { background: rgba(0,242,255,0.16); color: var(--cyan); border-color: rgba(0,242,255,0.55); }
+    .f-btn.f-dyn.active { background: rgba(255,0,170,0.16); color: #f0abfc; border-color: rgba(255,0,170,0.55); }
+    .f-btn.f-emerg.active { background: rgba(0,255,153,0.16); color: var(--emerald); border-color: rgba(0,255,153,0.55); }
+
+    .tier3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bench-card .canvas-wrap { height: 215px; }
+    .bench-card.is-hidden { display: none; }
+    .bench-card.g-onto:hover, .bench-card.g-onto.lit {
+      border-color: rgba(0, 242, 255, 0.88);
+      box-shadow: 0 0 24px rgba(0, 242, 255, 0.22);
+    }
+    .bench-card.g-dyn:hover, .bench-card.g-dyn.lit {
+      border-color: rgba(255, 0, 170, 0.88);
+      box-shadow: 0 0 24px rgba(255, 0, 170, 0.22);
+    }
+    .bench-card.g-emerg:hover, .bench-card.g-emerg.lit {
+      border-color: rgba(0, 255, 153, 0.88);
+      box-shadow: 0 0 24px rgba(0, 255, 153, 0.22);
+    }
+
+    /* ==================== FOOTER STRIP: 6 FALSIFIABLE TESTS ==================== */
+    .tests-strip {
+      margin-top: 44px;
+      padding: 16px 18px 18px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .test-badge {
+      background: rgba(3, 5, 10, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .test-badge:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
+    }
+
+    .test-svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .test-txt { min-width: 0; }
+    .test-name { font-size: 11px; font-weight: 800; color: #ffffff; line-height: 1.25; }
+    .test-sig {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--gold);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== SMART FLOATING ROLLOVER TOOLTIP ==================== */
+    #smart-tooltip {
+      position: fixed;
+      z-index: 90;
+      width: 380px;
+      max-width: calc(100vw - 24px);
+      background: rgba(6, 10, 20, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82), 0 0 26px rgba(0, 242, 255, 0.16);
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    #smart-tooltip.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .tt-bar { height: 4px; width: 100%; }
+    .tt-body { padding: 13px 15px 14px; }
+    .tt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .tt-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .tt-prov { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+    .tt-title { margin: 0 0 5px; font-size: 15px; font-weight: 800; color: #ffffff; }
+    .tt-metric {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(0, 255, 153, 0.12);
+      border: 1px solid rgba(0, 255, 153, 0.35);
+    }
+    .tt-prose { margin: 0 0 8px; font-size: 12.3px; line-height: 1.5; color: #cbd5e1; }
+    .tt-analogy {
+      margin: 0 0 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border-left: 3px solid var(--gold);
+      font-size: 11.7px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .tt-formula {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #020408;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      font-family: var(--font-mono);
+      font-size: 10.4px;
+      color: var(--gold);
+      word-break: break-word;
+    }
+    body.show-formulas .tt-formula.has-f { display: block; }
+    .tt-cta { margin-top: 7px; font-family: var(--font-mono); font-size: 10px; color: var(--cyan); }
+
+    /* ==================== INTERACTIVE 6-TAB VERIFICATION LAB MODAL ==================== */
+    #lab-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(2, 4, 10, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    #lab-modal.open { display: flex; }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: var(--glass-solid);
+      border: 1px solid rgba(0, 242, 255, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(3, 5, 10, 0.94);
+    }
+
+    .modal-head h2 { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: #ffffff; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: #ffffff; }
+
+    .modal-tabs {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      background: rgba(3, 5, 10, 0.72);
+    }
+
+    .lab-tab {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lab-tab.active {
+      background: rgba(0, 255, 153, 0.16);
+      border-color: rgba(0, 255, 153, 0.55);
+      color: var(--emerald);
+    }
+
+    .modal-body { padding: 18px 20px 22px; overflow-y: auto; flex: 1; }
+    .lab-2col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .lab-box {
+      background: #03050a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lab-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11.5px; }
+    input[type="range"].sim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"].sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #03050a;
+      box-shadow: 0 0 12px rgba(0, 242, 255, 0.85);
+      cursor: pointer;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sim-chip {
+      border: 1px solid var(--border);
+      background: #0b1221;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sim-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(250, 204, 21, 0.14); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-family: var(--font-mono); }
+    .kpi-tile { padding: 9px 10px; border-radius: 10px; background: #080d18; border: 1px solid var(--border); }
+    .kpi-l { font-size: 10px; color: var(--muted); }
+    .kpi-v { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1220px) {
+      .tier3-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tests-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 920px) {
+      .milestones-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tier1-grid, .tier2-grid { grid-template-columns: 1fr; }
+      .lab-2col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .milestones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tier3-grid { grid-template-columns: 1fr; }
+      .tests-grid { grid-template-columns: 2fr; }
+    }
+  </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- ==================== TOP COMPACT HEADER ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <h1 class="brand-title">Topological Lagrangian Model: <span>Illustrated Atlas</span></h1>
+        <span class="brand-sub">61 Orders of Magnitude · Unified 5D Action · Verified Library v2</span>
+      </div>
+      <div class="header-actions">
+        <div class="mode-pills" role="group" aria-label="Explanation Mode">
+          <button id="btn-plain" type="button" class="mode-btn active-plain">Plain-English Guide</button>
+          <button id="btn-formulas" type="button" class="mode-btn">Show Formulas</button>
+        </div>
+        <button id="btn-open-lab" type="button" class="action-btn lab-primary">Open Verification Lab</button>
+        <button id="btn-reset" type="button" class="action-btn">Reset Highlight</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="poster-wrap">
+
+    <!-- ==================== 61-ORDER LOGARITHMIC SCALE RIBBON ==================== -->
+    <section class="ribbon-card" aria-label="61 Orders of Magnitude Scale Ribbon">
+      <div class="ribbon-top">
+        <span class="ribbon-label">61-Order Logarithmic Length-Scale Ribbon (1.616×10⁻³⁵ m → 1.35×10²⁶ m)</span>
+        <span id="ribbon-status" class="ribbon-status">Hover any diorama for plain-English guide • Click any Engine or Benchmark to launch its Lab</span>
+      </div>
+      <div class="spectrum-bar-track" aria-hidden="true">
+        <div class="spectrum-bar"><div class="spectrum-sweep"></div></div>
+      </div>
+      <div id="milestones-grid" class="milestones-grid"></div>
+    </section>
+
+    <!-- ==================== PIPELINE STAGE + ANIMATED FIBER-OPTIC CONDUITS ==================== -->
+    <div id="pipeline-stage" class="pipeline-stage">
+      <svg id="conduit-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg-12" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00f2ff"/><stop offset="100%" stop-color="#facc15"/></linearGradient>
+          <linearGradient id="cg-23" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff00aa"/><stop offset="100%" stop-color="#00ff99"/></linearGradient>
+          <linearGradient id="cg-13" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00f2ff"/><stop offset="100%" stop-color="#00ff99"/></linearGradient>
+        </defs>
+        <g id="conduit-group"></g>
+      </svg>
+
+      <div class="tiers-stack">
+
+        <!-- TIER 1: 3 GEOMETRIC ROOTS -->
+        <section aria-label="Tier 1: The 3 Geometric Roots">
+          <div class="tier-header">
+            <div class="tier-title-group">
+              <span class="tier-num" style="background:rgba(0,242,255,0.14);color:var(--cyan);border:1px solid rgba(0,242,255,0.4);">01</span>
+              <h2 style="color:var(--cyan);">Tier 1 — The 3 Geometric Roots</h2>
+            </div>
+            <span class="tier-hint">Drag Root 1 to rotate 3D Klein bottle • Click any root to lock its causal conduits</span>
+          </div>
+          <div id="tier1-grid" class="tier1-grid"></div>
+        </section>
+
+        <!-- TIER 2: 6 NATIVE TOPOLOGICAL ENGINES -->
+        <section aria-label="Tier 2: The 6 Native Topological Engines">
+          <div class="tier-header">
+            <div class="tier-title-group">
+              <span class="tier-num" style="background:rgba(250,204,21,0.15);color:var(--gold);border:1px solid rgba(250,204,21,0.42);">02</span>
+              <h2 style="color:var(--gold);">Tier 2 — The 6 Native Topological Engines</h2>
+            </div>
+            <span class="tier-hint">Click any engine to open its live Verification Lab simulator</span>
+          </div>
+          <div id="tier2-grid" class="tier2-grid"></div>
+        </section>
+
+        <!-- TIER 3: ALL 14 VERIFIED PAPER 8 BENCHMARKS -->
+        <section aria-label="Tier 3: All 14 Verified Paper 8 Benchmarks">
+          <div class="tier-header">
+            <div class="tier-title-group">
+              <span class="tier-num" style="background:rgba(0,255,153,0.15);color:var(--emerald);border:1px solid rgba(0,255,153,0.42);">03</span>
+              <h2 style="color:var(--emerald);">Tier 3 — All 14 Verified Paper 8 Benchmarks</h2>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter Benchmarks by Tier">
+              <button type="button" class="f-btn f-all active" data-filter="all">All 14</button>
+              <button type="button" class="f-btn f-onto" data-filter="onto">Ontological (5)</button>
+              <button type="button" class="f-btn f-dyn" data-filter="dyn">Dynamical (4)</button>
+              <button type="button" class="f-btn f-emerg" data-filter="emerg">Emergent (5)</button>
+            </div>
+          </div>
+          <div id="tier3-grid" class="tier3-grid"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER STRIP: 6 FALSIFIABLE TESTS ==================== -->
+    <section class="tests-strip" aria-label="6 Falsifiable Laboratory and Astrophysical Tests">
+      <div class="tier-header" style="margin-bottom:0;">
+        <div class="tier-title-group">
+          <span class="tier-num" style="background:rgba(250,204,21,0.14);color:var(--gold);border:1px solid rgba(250,204,21,0.4);">04</span>
+          <h2 style="color:var(--gold);">6 Falsifiable Laboratory &amp; Astrophysical Tests</h2>
+        </div>
+        <span class="tier-hint">Hover for plain-English protocol • Click to explore in Verification Lab</span>
+      </div>
+      <div id="tests-grid" class="tests-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SMART FLOATING ROLLOVER TOOLTIP ==================== -->
+  <div id="smart-tooltip" role="tooltip" aria-hidden="true">
+    <div id="tt-bar" class="tt-bar"></div>
+    <div class="tt-body">
+      <div class="tt-head">
+        <span id="tt-kicker" class="tt-kicker"></span>
+        <span id="tt-prov" class="tt-prov"></span>
+      </div>
+      <h4 id="tt-title" class="tt-title"></h4>
+      <div id="tt-metric" class="tt-metric"></div>
+      <p id="tt-prose" class="tt-prose"></p>
+      <div id="tt-analogy" class="tt-analogy"></div>
+      <div id="tt-formula" class="tt-formula"></div>
+      <div id="tt-cta" class="tt-cta"></div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE 6-TAB VERIFICATION LAB MODAL ==================== -->
+  <div id="lab-modal" role="dialog" aria-modal="true" aria-labelledby="lab-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--emerald);">TLM Library v2 Verification Lab</span>
+          <h2 id="lab-title">1. 1-Loop QED VP Audit &amp; Spin-1/2 Knots (133.31 → 135.92 / SM 5.72 GeV)</h2>
+        </div>
+        <button id="btn-close-lab" type="button" class="modal-close" aria-label="Close Lab">×</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="lab-tab active" data-tab="lab1">1. 1-Loop QED &amp; Knots</button>
+        <button type="button" class="lab-tab" data-tab="lab2">2. NIST 10-Ion Spectra</button>
+        <button type="button" class="lab-tab" data-tab="lab3">3. Skyrme &amp; AME2020</button>
+        <button type="button" class="lab-tab" data-tab="lab4">4. Bell–CHSH &amp; CTC Filter</button>
+        <button type="button" class="lab-tab" data-tab="lab5">5. 25-Sheet Chromatic Stack</button>
+        <button type="button" class="lab-tab" data-tab="lab6">6. Cored Wake &amp; Bounce</button>
+      </div>
+      <div id="lab-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================================
+         0. VERCEL WEB ANALYTICS VIRTUAL LAB ROUTE SYNC
+         Updates ?lab=lab1..lab6 via history.pushState on top-level HTTP(S) deploys
+         so /_vercel/insights/script.js automatically logs virtual route views
+         when visitors explore Verification Lab tabs while staying refresh-safe.
+      ========================================================================= */
+      function syncUrlLabParam(tabId) {
+        try {
+          if ((location.protocol === 'https:' || location.protocol === 'http:') && window.self === window.top) {
+            const url = new URL(window.location.href);
+            if (tabId) {
+              if (url.searchParams.get('lab') !== tabId) {
+                url.searchParams.set('lab', tabId);
+                window.history.pushState({ lab: tabId }, '', url.pathname + url.search + url.hash);
+              }
+            } else if (url.searchParams.has('lab')) {
+              url.searchParams.delete('lab');
+              const qs = url.searchParams.toString();
+              window.history.pushState({}, '', url.pathname + (qs ? '?' + qs : '') + url.hash);
+            }
+          }
+        } catch (_err) {
+          /* Sandboxed preview environments may restrict history.pushState */
+        }
+      }
+
+      /* =========================================================================
+         1. SCIENTIFIC FULL-SPECTRUM COLORMAPS (25-SHEET CHROMATIC, INFERNO, RGB)
+      ========================================================================= */
+      function lerpHex(c1, c2, t) {
+        const p = Math.max(0, Math.min(1, t));
+        const r1 = parseInt(c1.slice(1, 3), 16), g1 = parseInt(c1.slice(3, 5), 16), b1 = parseInt(c1.slice(5, 7), 16);
+        const r2 = parseInt(c2.slice(1, 3), 16), g2 = parseInt(c2.slice(3, 5), 16), b2 = parseInt(c2.slice(5, 7), 16);
+        return `rgb(${Math.round(r1 + (r2 - r1) * p)},${Math.round(g1 + (g2 - g1) * p)},${Math.round(b1 + (b2 - b1) * p)})`;
+      }
+
+      // Full 25-Sheet Chromatic Palette (n = 1..25)
+      function getChromaticColor(n) {
+        if (n === 12) return '#00ff99'; // Resonant Baryonic Anchor (Emerald-Gold)
+        if (n === 25) return '#e2e8f0'; // Global Regulator Zero Mode (Silver-White)
+        if (n <= 6) {
+          const t = (n - 1) / 5;
+          return t < 0.5 ? lerpHex('#01579b', '#0288d1', t * 2) : lerpHex('#0288d1', '#00f2ff', (t - 0.5) * 2);
+        }
+        if (n <= 18) {
+          const t = (n - 7) / 11;
+          return t < 0.5 ? lerpHex('#e65100', '#ff8f00', t * 2) : lerpHex('#ff8f00', '#facc15', (t - 0.5) * 2);
+        }
+        const t = (n - 19) / 5;
+        return t < 0.5 ? lerpHex('#4a148c', '#a855f7', t * 2) : lerpHex('#a855f7', '#ff00aa', (t - 0.5) * 2);
+      }
+
+      // Inferno Colormap for Spinor Manifolds
+      const INFERNO_STOPS = ['#000004', '#420a68', '#932667', '#dd513a', '#fca50a', '#fcffa4'];
+      function infernoColor(t) {
+        const sc = Math.max(0, Math.min(1, t)) * (INFERNO_STOPS.length - 1);
+        const i = Math.min(INFERNO_STOPS.length - 2, Math.floor(sc));
+        return lerpHex(INFERNO_STOPS[i], INFERNO_STOPS[i + 1], sc - i);
+      }
+
+      // True Physical UV-to-Near-IR RGB Wavelength Mapping (279 nm -> 853 nm)
+      function wlToRgb(w) {
+        if (w < 380) return 'rgb(148,74,248)';
+        if (w < 440) return `rgb(${Math.round((-(w - 440) / 60) * 255)},0,255)`;
+        if (w < 490) return `rgb(0,${Math.round(((w - 440) / 50) * 255)},255)`;
+        if (w < 510) return `rgb(0,255,${Math.round((-(w - 510) / 20) * 255)})`;
+        if (w < 580) return `rgb(${Math.round(((w - 510) / 70) * 255)},255,0)`;
+        if (w < 645) return `rgb(255,${Math.round((-(w - 645) / 65) * 255)},0)`;
+        if (w < 750) return 'rgb(255,16,32)';
+        return 'rgb(195,28,48)';
+      }
+
+      /* =========================================================================
+         2. VERIFIED LIBRARY v2 DATA REGISTRY (PAPERS 1-9 AUDITED)
+      ========================================================================= */
+      const KELLY_DATA = [
+        { q2: 0.01, kelly: 0.9690, skyrme: 0.9695 },
+        { q2: 0.05, kelly: 0.8602, skyrme: 0.8593 },
+        { q2: 0.10, kelly: 0.7509, skyrme: 0.7431 },
+        { q2: 0.25, kelly: 0.5308, skyrme: 0.4927 },
+        { q2: 0.50, kelly: 0.3353, skyrme: 0.2627 },
+        { q2: 0.75, kelly: 0.2296, skyrme: 0.1472 },
+        { q2: 1.00, kelly: 0.1648, skyrme: 0.0860 },
+        { q2: 1.50, kelly: 0.0925, skyrme: 0.0327 }
+      ];
+
+      const NIST_TABLE1 = [
+        { id: 'Mg II', nist: 279.635, frozen: 290.92, dyn: 282.82 },
+        { id: 'Ca II', nist: 393.478, frozen: 427.17, dyn: 393.35 },
+        { id: 'Sr II', nist: 407.886, frozen: 450.16, dyn: 403.83 },
+        { id: 'Ba II', nist: 455.531, frozen: 511.09, dyn: 441.69 },
+        { id: 'Na I',  nist: 589.158, frozen: 631.07, dyn: 600.73 },
+        { id: 'H I',   nist: 656.461, frozen: 656.46, dyn: 656.46 },
+        { id: 'Li I',  nist: 670.961, frozen: 671.75, dyn: 671.64 },
+        { id: 'K I',   nist: 766.701, frozen: 881.88, dyn: 771.82 },
+        { id: 'Rb I',  nist: 780.241, frozen: 921.30, dyn: 777.42 },
+        { id: 'Cs I',  nist: 852.347, frozen: 1036.48, dyn: 830.42 }
+      ];
+
+      const MILESTONES = [
+        {
+          id: 'M1', exp: '1.616×10⁻³⁵ m', name: 'Planck Length',
+          nodes: ['R1', 'R2', 'E3', 'B1', 'B3', 'B6'],
+          info: {
+            kicker: 'Length Scale · 10⁻³⁵ m', prov: 't_P = 5.3912×10⁻⁴⁴ s', color: '#00f2ff',
+            title: 'Planck Length & Internal Time Ring',
+            metric: 'ℓ_P = 1.616×10⁻³⁵ m · ℓ_P² = 2.6122×10⁻⁷⁰ m² (γ = (c³/G)ℓ_P² = ħ)',
+            prose: 'Spacetime carries a compact internal time ring cycling at the Planck period. Coarse-grained holonomy transport dresses the Euclidean graviton propagator with an entire Gaussian factor, rendering fixed-background radial loop integrals finite with zero ghost poles.',
+            analogy: 'Picture a watchmaker’s tiniest escapement gear ticking beneath space, timing every physical wave cleanly.',
+            formula: 'τ ~ τ + t_P (5.3912×10⁻⁴⁴ s),  M_n² = 4π²n²/(c²t_P²) > 0,  G_TLM(k_E²) = e^(−ℓ_P²k_E²)/k_E²'
+          }
+        },
+        {
+          id: 'M2', exp: '0.769 / 0.853 fm', name: 'Proton Core',
+          nodes: ['R2', 'E1', 'E2', 'E3', 'B5', 'B10'],
+          info: {
+            kicker: 'Length Scale · 10⁻¹⁵ m', prov: '3D B=1 Skyrme Core', color: '#ff00aa',
+            title: '3D Skyrmion Proton Charge Radius',
+            metric: 'Bag BVP r_p = 0.7690 fm (−8.55%) · R₉₀=a: 0.8532 fm (+1.46%)',
+            prose: 'Relaxing a positive-energy 3D B=1 Skyrme baryon knot yields a zero-percentile full-enclosure finite-bag RMS radius of 0.7690 fm (0.8532 fm under the R₉₀ = a infinite-domain anchor) and positive electric form factors across 0–1.5 GeV².',
+            analogy: 'A tightly braided three-leaf knot glowing warmly at the heart of every hydrogen atom.',
+            formula: 'u²y″ + y(1−y²) = 0 ⇒ r_p^bag = 0.7690 fm;   R₉₀=a ⇒ r_p = 0.8532 fm (min G_E = +0.0327)'
+          }
+        },
+        {
+          id: 'M3', exp: '2.490 fm', name: 'Confinement',
+          nodes: ['R1', 'R2', 'E3', 'B7', 'B10', 'B11'],
+          info: {
+            kicker: 'Length Scale · 10⁻¹⁵ m', prov: '3D Virial Equilibrium', color: '#00ff99',
+            title: 'Holographic Virial Confinement Core',
+            metric: 'R_stable = 2.490 fm (a = 1.245 fm) · E_gap = 79.26 MeV',
+            prose: 'Three-dimensional virial balance between radial stiffness ħc/(2R) and integrated holographic horizon energy (β_Dirac = 6.80×10⁻¹² m⁻² from d=3 boundary-to-bulk 2/3 scaling) locks the soliton confinement diameter at 2.490 fm.',
+            analogy: 'A luminous soap bubble resting at the exact diameter where inward cosmic pressure balances outward core tension.',
+            formula: 'E(R) = ħc/(2R) + (ħc/6ℓ_P²)β_Dirac R³ ⇒ R_stable = (ℓ_P²/β_Dirac)^(1/4) = 2.490 fm'
+          }
+        },
+        {
+          id: 'M4', exp: '10⁻¹⁴ m', name: 'Nuclear Binding',
+          nodes: ['E2', 'E3', 'B5', 'B11'],
+          info: {
+            kicker: 'Length Scale · 10⁻¹⁴ m', prov: 'AME2020 (Z = 2–118)', color: '#facc15',
+            title: 'Nuclear Integrals & Knot-Sharing Curve',
+            metric: 'Derived a_C = 0.7134, a_A^kin = 10.58 MeV · Peak A* = 61.2 (3.42% MARE)',
+            prose: 'Six-dimensional electrostatic and 3D Pauli Fermi-gas integrals derive a_C = 0.71342 MeV and a_A^kin = 10.576 MeV; paired with semi-empirical liquid-drop scaling postulates, the curve peaks at A* = 61.16 (⁵⁶Fe/⁶²Ni) with 3.42% MARE (2.30% at a_P = 0).',
+            analogy: 'A mountain range of nuclear stability peaking right at Iron and Nickel.',
+            formula: 'Derived: a_C = 0.7134, a_A^kin = 10.58 MeV, A* = 61.16;  Semi-emp.: a_V=15.85, a_S=17.50 MeV'
+          }
+        },
+        {
+          id: 'M5', exp: '10⁻¹⁰ – 10⁻⁷ m', name: 'Atomic & Optical',
+          nodes: ['E1', 'E4', 'B3', 'B4', 'B9', 'B12', 'B13'],
+          info: {
+            kicker: 'Length Scale · 10⁻¹⁰ – 10⁻⁷ m', prov: 'NIST ASD & ITC Vol. C', color: '#00f2ff',
+            title: 'Relativistic Spinor Orbitals, X-Rays & Optical Spectra',
+            metric: 'NIST 1.08% MARE (Low-E Ha; −5.36% Bare UV) · ITC 0.425% NRMSE',
+            prose: 'Relativistic Dirac–Fock + RMBPT(2) spinor shells around the finite core match 19 vacuum D₁/D₂ lines to 1.08% MARE under the low-energy Thomson Hartree ruler (−5.36% uniform bare UV shift at E_h(α_TLM) = 28.75 eV prior to QED running) with ruler-invariant line ratios.',
+            analogy: 'Every element shines with its own rainbow barcode of colored light, from ultraviolet Magnesium to golden Sodium.',
+            formula: 'DF + RMBPT(2): 1.08% MARE (45.5634 nm/Ha) | −5.359% bare UV (43.1215 nm/Ha);  f(s): 0.425%'
+          }
+        },
+        {
+          id: 'M6', exp: '10²⁰ m', name: 'Galactic Halo',
+          nodes: ['R3', 'E4', 'E5', 'E6', 'B7', 'B8', 'B14'],
+          info: {
+            kicker: 'Length Scale · 10²⁰ m', prov: '24-Sheet Wakes', color: '#a855f7',
+            title: 'Cored 25-Sheet Galactic Dark-Matter Wakes',
+            metric: 'Inner Core γ_wake(0.05 kpc) = −0.0013 · K_c = 0.3300',
+            prose: 'Galaxies on Sheet 12 sit inside nonsingular Gaussian-cored gravitational wakes cast by the 24 neighboring sheets, resolving inner dwarf cores (γ_wake → 0) while an extended pseudo-isothermal wake envelope supports flat outer galactic disks.',
+            analogy: 'Parallel boats gliding in neighboring lanes create a broad, gentle water swell supporting the center lane.',
+            formula: 'γ_wake(0.05 kpc) = −0.0013 (inner core);  ρ_iso = ρ₀/(1 + r²/r_c²);  K_c = 2γ_ω = 0.3300'
+          }
+        },
+        {
+          id: 'M7', exp: '1.35×10²⁶ m', name: 'Hubble Horizon',
+          nodes: ['R1', 'R3', 'E3', 'E6', 'B1', 'B2', 'B14'],
+          info: {
+            kicker: 'Length Scale · 10²⁶ m', prov: 'Bieberbach & Planck 2018', color: '#00ff99',
+            title: 'Hubble Horizon & Compact Flat Klein Quotient',
+            metric: 'Ω_K ≡ 0 · Calibrated κ = Λ = 1.0909×10⁻⁵² m⁻² · Sheets 95.8–96.0%',
+            prose: 'Folding flat Euclidean 3-space into the compact flat Klein quotient K³ = ℝ³/Γ_K3 locks exact cosmic flatness across 13.8 billion years, while calibrating the vacuum torsion floor at Ξ₀₀ = 1.0 to Planck 2018 sets κ = Λ = 1.0909×10⁻⁵² m⁻² alongside the 23/24–24/25 sheet dark share.',
+            analogy: 'An Asteroids arcade screen joined with a half-twist: self-contained across the sky while giant triangles add up to 180°.',
+            formula: 'Ω_K ≡ 0;  calibrated κ = Λ = 1.0909×10⁻⁵² m⁻²;  f_dark^sheets ∈ [23/24, 24/25]'
+          }
+        }
+      ];
+
+      const ROOTS = [
+        {
+          id: 'R1', kicker: 'Geometric Root 01', title: '5D Klein-Bottle Substrate', hero: 'ℳ_K4 × ℝ_τ',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.1', tab: 'lab6',
+          metric: 'Compact Flat Klein Quotient K³ = ℝ³/Γ_K3 · Ω_K ≡ 0',
+          prose: 'The non-orientable 5D Klein-bottle manifold pairs a flat 4D Klein-quotient spacetime with a compact Planck-periodic internal time ring (t_P = 5.3912×10⁻⁴⁴ s, Kaluza–Klein gap M_n² = 4π²n²/c²t_P² > 0). Global light cones stay intact while spin-1/2 defects complete a 720° double-loop return.',
+          analogy: 'Think of an Asteroids arcade screen with a half-twist built in: fly past one edge and return mirrored while every cosmic triangle adds up to 180°.',
+          formula: 'ℳ = ℳ_K4 × ℝ_τ,  K³ = ℝ³/Γ_K3,  τ ~ τ + t_P,  ∂_τψ₀ = 0,  Ω_K ≡ 0',
+          downstream: ['E1', 'E3', 'E4', 'E6', 'B1', 'B6', 'B9']
+        },
+        {
+          id: 'R2', kicker: 'Geometric Root 02', title: 'Twisted Bundle Connection', hero: 'D_μ = ∇_μ + iA_μ',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 3.1 & 4.1 · Paper 9 Sec. 1', tab: 'lab4',
+          metric: 'Real Coherence Current j_μ · Healthy Proca–Shear & Contorsion K^λ_μν',
+          prose: 'A hybrid coherence field C = (ψ, I^μ) couples complex phase transport via the real U(1) twisted bundle connection D_μ = ∇_μ + iA_μ and real gauge-invariant current j_μ = −ρ²(∇_μθ + A_μ) to the affine vorticity vector I^μ, while spacetime contorsion K^λ_μν enters R̃[g,K].',
+          analogy: 'Like warm golden currents gliding over cool azure layers: gentle surface ripples travel smoothly as light while tight eddies lock into sturdy glowing knots.',
+          formula: 'D_μ = ∇_μ + iA_μ,  j_μ = −ρ²(∇_μθ + A_μ),  γ∇_νF^νμ − 2βI^μ = αj^μ,  γ = (c³/G)ℓ_P² = ħ',
+          downstream: ['E1', 'E3', 'E5', 'B3', 'B6', 'B10', 'B13']
+        },
+        {
+          id: 'R3', kicker: 'Geometric Root 03', title: 'Anomaly-Free N = 25 Stack', hero: 'D_crit = 26 → N = 25',
+          color: '#facc15', prov: 'Paper 8 Sec. 2.2 · Paper 9 Sec. 4', tab: 'lab5',
+          metric: '24 Gapped Relative Sheet Modes + 1 Global Regulator Zero Mode',
+          prose: 'Heat-kernel Casimir and Faddeev–Popov ghost cancellation fix D_crit = 26 and N_trans = D_crit − 2 = 24 physical transverse modes; matching N_trans to the N − 1 = 24 gapped relative Phase-Loop modes of N identical 4D sheets fixes N = 25, with the 25th Global Regulator zero mode enforcing Noether charge conservation.',
+          analogy: 'A 25-sheet cosmic orchestra tuning into harmony, with 24 relative modes playing in unison and Mode 25 conserving total charge.',
+          formula: 'D_crit = 26 ⇒ N_trans = 24 = rank(L_K25) ⇒ N = 25;  m_ρ² = +2/α′ > 0;  λ_n = 0.023960 n eV',
+          downstream: ['E1', 'E2', 'E4', 'E5', 'E6', 'B2', 'B7', 'B14']
+        }
+      ];
+
+      const ENGINES = [
+        {
+          id: 'E1', kicker: 'Native Engine 01', title: 'Gauge Dilution & 1-Loop QED', hero: '133.31 → 135.92 (1st-Gen)',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.3 · Paper 9 Sec. 4 & 9', tab: 'lab1',
+          metric: 'UV α_TLM⁻¹ = 133.3133 → 1st-Gen 135.923 (70%) · SM RG μ* = 5.723 GeV',
+          prose: 'Cho–Faddeev–Niemi SU(2)/U(1) projection (g_brane = 4e_TLM, Q_EM = ±1) and N=25 Stueckelberg dilution with the spin-1/2 ropelength postulate e_TLM = 2π/16.372 fix bare UV α_TLM⁻¹ = 133.3133. Derived 1st-generation defects (e, u_3₁, d_3₁) screen 70% of the shift to 135.923 at 6.415 GeV (external 3-gen SM RG crosses 133.3133 at 5.7232 GeV).',
+          analogy: 'A high-energy core beam passing through first-generation vacuum lenses for 70% of its screening, matching the external 3-generation crossing at 5.72 GeV.',
+          formula: 'e_TLM = 2π/16.372;  α_TLM⁻¹ = 25π/(4e_TLM²) = 133.3133;  α_1st⁻¹ = 135.923;  SM μ* = 5.7232 GeV',
+          downstream: ['B3', 'B4', 'B12', 'B13']
+        },
+        {
+          id: 'E2', kicker: 'Native Engine 02', title: 'Tight Trefoil Mass Ratio', hero: '1798.15 (−2.07%)',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 2.4 · Paper 9 Sec. 3', tab: 'lab1',
+          metric: '(m_p/m_e)_TLM = 1798.15 vs CODATA 1836.1527 (−2.07%)',
+          prose: 'Spin-1/2 braid covering m_cover(K) = 2/gcd(2, b(K)) requires 2 circuits on the b=1 electron unknot (2π) and 1 pass on the b=2 proton trefoil (16.372; seed-free L^2m Fourier bound 16.3810). Pairing N² = 625 spectral focusing with convention-invariant writhe δ_W = W(3₁)e_TLM/(4π) = 0.10414 yields 1798.15.',
+          analogy: 'Twenty-five synchronized colored beams focusing onto a braided three-lobe knot, giving the proton nearly 1,800 times the electron’s mass.',
+          formula: 'm_cover = 2/gcd(2,b) ⇒ (2,1);  (m_p/m_e)_TLM = 25² (16.372/2π)(1 + W(3₁)e_TLM/4π) = 1798.15',
+          downstream: ['B4', 'B5', 'B11', 'B12']
+        },
+        {
+          id: 'E3', kicker: 'Native Engine 03', title: 'Holographic Confinement Core', hero: '2.490 fm | Bag 0.769 fm',
+          color: '#00ff99', prov: 'Paper 8 Sec. 4.1 · Paper 9 Sec. 2 & 7', tab: 'lab3',
+          metric: 'R_stable = 2.490 fm · Bag r_p = 0.7690 fm (−8.55%) · R₉₀: 0.8532 fm',
+          prose: 'Partitioning (R_H/ℓ_P)² horizon modes across 3D bulk cells derives the (d−1)/d = 2/3 exponent in β_Dirac = 6.80×10⁻¹² m⁻². Minimizing the 3D virial functional E(R) = ħc/(2R) + (ħc/6ℓ_P²)β_Dirac R³ locks R_stable = 2.490 fm (E″(R₀) = 2ħc/R₀³ > 0), enclosing a B=1 Skyrmion (0.7690 fm bag BVP; 0.8532 fm at R₉₀ = a).',
+          analogy: 'A luminous soap bubble resting at the exact diameter where inward cosmic pressure balances outward core tension.',
+          formula: 'E(R) = ħc/(2R) + (ħc/6ℓ_P²)β_Dirac R³ ⇒ R_stable = 2.490 fm;  r_p^bag = 0.7690 fm (R₉₀: 0.8532)',
+          downstream: ['B7', 'B10', 'B11']
+        },
+        {
+          id: 'E4', kicker: 'Native Engine 04', title: '25-Layer Chromatic Clock', hero: 'Δλ₀ = 0.023960 eV',
+          color: '#facc15', prov: 'Paper 7 & Paper 8 Sec. 4.3', tab: 'lab5',
+          metric: 'E_Ry,TLM = 14.3762 eV / 600 = 0.023960 eV · λ_12 = 0.2875 eV',
+          prose: 'Partitioning native Rydberg coherence energy (14.3762 eV) across all 25×24 = 600 transverse inter-sheet pairs sets Δλ₀ = 0.023960 eV (2.3118 kJ/mol). Metric stiffness scales as 1/n across 24 active modes, anchoring baryons on Sheet 12 (0.2875 eV) beneath the n=25 Global Regulator Mode.',
+          analogy: 'A 25-wedge rainbow astrolabe dial where every wedge shines in its own spectral band, with visible chemistry locked onto Station 12.',
+          formula: 'Δλ₀ = E_Ry,TLM / 600 = 0.023960 eV;  λ₁₂ = 0.2875 eV;  λ₂₄ = 0.5750 eV',
+          downstream: ['B7', 'B12', 'B14']
+        },
+        {
+          id: 'E5', kicker: 'Native Engine 05', title: 'Quenching Synchronization', hero: 'K_c = 0.3300 · 25.0×',
+          color: '#ff00aa', prov: 'Paper 7 & Paper 9 Sec. 5', tab: 'lab5',
+          metric: 'Ott–Antonsen Equipartition 2K_c · Dicke Gain 625/25 = 25.0×',
+          prose: 'Crossing critical coupling K_c = 2γ_ω = 0.3300 locks 25 sheet phases into coherent alignment (β_crit = 1/2, Ott–Antonsen free-energy equipartition at K_cpl,0 = 2K_c, layer-12 coupling (13/6)K_c), delivering a 25.0× Dicke superradiant focusing gain.',
+          analogy: 'Sixty full-rainbow metronomes snapping into unison on a shared resonant stage, focusing scattered light into one bright coherent beam.',
+          formula: 'K_c = 2γ_ω = 0.3300,  K_cpl,0 = 2K_c,  I_locked / I_chaos = 625 / 25 = 25.0×',
+          downstream: ['B6', 'B7', 'B9']
+        },
+        {
+          id: 'E6', kicker: 'Native Engine 06', title: 'Torsion Floor & Cored Wake', hero: 'κ = Λ = 1.0909e-52 m⁻²',
+          color: '#a855f7', prov: 'Paper 8 Sec. 4.2 · Paper 9 Sec. 5.4', tab: 'lab6',
+          metric: 'Calibrated κ = Λ = 1.0909×10⁻⁵² m⁻² · Inner γ_wake = −0.0013',
+          prose: 'Calibrating the macroscopic vacuum torsion floor at Ξ₀₀ = 1.0 to Planck 2018 sets κ = Λ = 1.0909×10⁻⁵² m⁻² (alongside the zero-input 23/24–24/25 sheet dark share), while 24 neighboring sheets project an inner-cored gravitational wake (γ_wake = −0.0013) with an extended pseudo-isothermal outer halo envelope.',
+          analogy: 'A rotating spiral galaxy resting inside a warm gravitational cushion paired with steady cosmic expansion.',
+          formula: 'Calibrated κ = Λ = 1.0909×10⁻⁵² m⁻²;  f_dark^sheets ∈ [23/24, 24/25];  γ_wake(0.05 kpc) = −0.0013',
+          downstream: ['B1', 'B8', 'B14']
+        }
+      ];
+
+      const BENCHMARKS = [
+        // ONTOLOGICAL TIER (5)
+        {
+          id: 'B1', group: 'onto', kicker: 'Ontological · B1', title: 'Bieberbach Spatial Flatness', hero: 'Ω_K ≡ 0 (Planck <0.004)',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.1 · Fig. 1', tab: 'lab6',
+          metric: 'Compact Flat Klein Quotient K³ = ℝ³/Γ_K3 · Ω_K ≡ 0',
+          prose: 'Quotienting flat 3D Euclidean space by the torsion-free crystallographic Klein group guarantees exact spatial flatness across all cosmic history while preserving standard light cones.',
+          analogy: 'An Asteroids arcade screen folded with a half-twist: finite and self-contained while every giant triangle adds up to 180°.',
+          formula: 'K³ = ℝ³/Γ_K3 ⇒ R^(3)_ijkl ≡ 0 ⇒ Ω_K(a) ≡ 0'
+        },
+        {
+          id: 'B2', group: 'onto', kicker: 'Ontological · B2', title: '26D Anomaly & Chiral Walls', hero: 'N = 25 · Pin±(3,1)',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.2 · Fig. 2', tab: 'lab5',
+          metric: 'N − 1 = N_trans = 24 ⇒ N = 25 · m_ρ² = +2/α′ > 0 · Pin±(3,1)',
+          prose: 'Heat-kernel Casimir and Faddeev–Popov ghost cancellation fix D_crit = 26 and N_trans = 24, matching the 24 gapped relative modes of N = 25 identical sheets (+ 1 collective zero mode), rolling the uniform-kinetic bosonic tachyon to m_ρ² = +2/α′ > 0, and localizing left-handed fermions on Pin±(3,1) domain walls.',
+          analogy: 'A 25-sheet orchestra canceling out background static while left-handed waves stay cleanly focused inside their home stage.',
+          formula: 'c_tot = D − 26 = 0 ⇒ N_trans = 24 ⇒ N = 25;  −ħ|∂T|² ⇒ m_ρ² = +2/α′ > 0'
+        },
+        {
+          id: 'B3', group: 'onto', kicker: 'Ontological · B3', title: 'Dressed UV Gravity & QED Audit', hero: 'α_1st⁻¹ 135.92 · μ* 5.72 GeV',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.3 · Fig. 3', tab: 'lab1',
+          metric: '1st-Gen VP α_1st⁻¹ = 135.923 (70%) · SM RG Crossing μ* = 5.7232 GeV',
+          prose: 'Dressing the Euclidean graviton propagator with e^(−ℓ_P²k_E²) renders fixed-background radial loop integrals finite without ghost poles (conditioned on multi-graviton vertex exponentials e^(+ℓ_P²k_E²)). Closed-form 1-loop QED screening across derived 1st-gen defects (e, u_3₁, d_3₁) reaches 135.923 at 6.415 GeV (70% of shift), while external 3-gen SM RG crosses 133.3133 at μ* = 5.7232 GeV.',
+          analogy: 'A Planck-scale surge protector for gravity paired with first-generation vacuum lenses supplying 70% of electric screening.',
+          formula: 'G_TLM = e^(−ℓ_P²k_E²)/k_E² (D_div^GR = 2L+2);  α_1st⁻¹ = 135.923;  SM μ_match* = 5.7232 GeV'
+        },
+        {
+          id: 'B4', group: 'onto', kicker: 'Ontological · B4', title: 'Native TLM Constant Ledger', hero: '11 Audits · Provenance-Tagged',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.4 · Fig. 4', tab: 'lab1',
+          metric: 'Derived Integrals, Geometric Postulates & Boundary Calibrations',
+          prose: 'Collects eleven cross-sector benchmarks with explicit provenance: exact Ω_K ≡ 0, +0.01% Sine–Gordon ringing f₀, 0.425% X-ray form factors, −0.81% 1st-gen α_1st⁻¹ (135.92), +0.89% sheet dark share (23/24–24/25), 1.08% optical spectra (low-E Ha ruler), +1.39% q_TLM, +1.46% R₉₀ Skyrme r_p (−8.55% bag BVP), −2.07% m_p/m_e, −2.72% UV α_TLM⁻¹, and 3.42% nuclear curve (2.30% at a_P=0).',
+          analogy: 'A single master calibration dashboard checking eleven physical rulers across 61 orders of magnitude.',
+          formula: 'f₀(+0.01%), X-Ray(0.425%), α_1st⁻¹(−0.81%), Sheets(+0.89%), NIST(1.08%), r_p(−8.55%/+1.46%)'
+        },
+        {
+          id: 'B5', group: 'onto', kicker: 'Ontological · B5', title: 'Tight-Knot Mass Staircase', hero: '3₁: 918.9 · 4₁(m=2): 2151.8',
+          color: '#00f2ff', prov: 'Paper 8 Sec. 2.4 & 5 · Paper 9 Sec. 3', tab: 'lab1',
+          metric: '3₁ = 918.9 MeV · 4₁ Spinor (m=2) = 2151.8 MeV (+134.2%) · 5₁ = 1356.1 MeV',
+          prose: 'Under spin-1/2 braid covering m_cover(K) = 2/gcd(2, b(K)), even-braid torus knots close in one pass (3₁ = 918.9 MeV, 5₁ = 1356.1 MeV), whereas the odd-braid achiral figure-eight (b(4₁) = 3, m_cover = 2) doubles to 2151.8 MeV (+134.2%; bosonic single loop 1075.9 MeV), energetically favoring decay back to the 3₁ proton.',
+          analogy: 'A glowing gallery of 3D spinor knots perched on ascending energy pedestals.',
+          formula: 'm_cover(0₁,3₁,4₁,5₁) = (2, 1, 2, 1) ⇒ M_3₁ = 918.9, M_4₁^spin = 2151.8, M_5₁ = 1356.1 MeV'
+        },
+
+        // DYNAMICAL TIER (4)
+        {
+          id: 'B6', group: 'dyn', kicker: 'Dynamical · B6', title: 'Geometric Unitarity & HHD', hero: 'Norm 1.0000 · 4.37e-20',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 3.1 · Fig. 5', tab: 'lab4',
+          metric: 'Off-Shell U(1) Noether Continuity · Born Norm 1.0000 · HHD 4.37×10⁻²⁰',
+          prose: 'Varying g^μν produces the real Einstein–Hilbert equation (∇^μ G_μν ≡ 0 ⇒ ∇^μ T_μν = 0), while global U(1) phase symmetry enforces off-shell Noether current conservation (preserving the Born norm at 1.0000) alongside Quantum Behavior Trace diagnostics Q_diag and spectral Helmholtz–Hodge orthogonality.',
+          analogy: 'A leak-proof curved gravity funnel where a glowing quantum wavepacket glides smoothly while total probability stays locked at 1.0000.',
+          formula: 'G_μν = (8πG/c⁴)T_μν;  ∇_μ(J^μ_Noether,j + J^μ_Noether,k) = 0;  ⟨I_∥, I_⊥⟩ = 4.37×10⁻²⁰'
+        },
+        {
+          id: 'B7', group: 'dyn', kicker: 'Dynamical · B7', title: 'Arrow of Time & Quenching', hero: 'η = 1.3152 · E_f^KL = 0.5097',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 3.2 · Fig. 6', tab: 'lab5',
+          metric: 'K_c-Invariant η = 1.3152 · E_f^KL = 0.5097 (E_f = 0.4771) · S̃_E = 8.0000',
+          prose: 'Supercritical synchronization across K_c = 0.3300 pairs with K_c-invariant Ott–Antonsen polar Kullback–Leibler refinement under K_cpl,12 = (13/6)K_c (η_refine = 1.3152, E_f^KL = 0.5097, Polar Entropic Expansion Flux E_f = 0.4771) and WKB instanton barriers (Γ ∝ e^(−S_E/ħ), S̃_E = 8) to orient the thermodynamic arrow of time.',
+          analogy: 'Full-rainbow phase oscillators locking into a coherent beam as polar refinement guides cosmic history steadily forward.',
+          formula: 'K_cpl,12 = (13/6)K_c ⇒ ΔI_coh = 2 arctanh(δ_W), η = 1.3152, E_f^KL = 0.5097 (E_f = 0.4771)'
+        },
+        {
+          id: 'B8', group: 'dyn', kicker: 'Dynamical · B8', title: 'SI Torsion Bounce & BPS Core', hero: '4/(1+3w) > 1 · 12.0000 u',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 3.3 · Fig. 7 · Paper 9 Sec. 6', tab: 'lab6',
+          metric: 'SI Bounce Ratio 4/(1+3w) (Dust 4, Rad 2) · ε_B = 1.74×10⁷⁵ J/m³ ≪ ε_P',
+          prose: 'Palatini variation of rank-3 Einstein–Cartan Weyssenhoff spin-fluid contorsion yields a parameter-free SI bounce ratio 4/(1+3w) > 1, reversing collapse 39 orders of magnitude below Planck density (ε_B = 3.76×10⁻³⁹ ε_P) and stabilizing quiescent BPS cores conserving a 12.0000 u 5D energy sum.',
+          analogy: 'An hourglass neck cushioned by coiled elastic springs that smoothly rebounds outward into steady expansion.',
+          formula: 'Λ_eff / (R_μν^GR u^μ u^ν)|_aB = 4/(1+3w) > 1;  ε_B = 2m_p²c⁶/(πGħ²) = 1.74×10⁷⁵ J/m³'
+        },
+        {
+          id: 'B9', group: 'dyn', kicker: 'Dynamical · B9', title: 'Phase-Loop & Spinor Bell–CHSH', hero: '|S_CHSH| = 2.8284 · 92.8%',
+          color: '#ff00aa', prov: 'Paper 8 Sec. 3.4 · Fig. 8 · Paper 9 Sec. 8', tab: 'lab4',
+          metric: 'Derived SU(2) Holonomy 2√2 = 2.8284 · 92.8% Single-Loop CTC Filter',
+          prose: 'Bipartite SU(2) symplectic spinor loop holonomy through ε = iσ₂ and the symmetric S¹_τ boundary measure ρ_sym derive E(a,b) = −a·b and saturate Tsirelson’s 2√2 Bell bound with P_A = P_B = 1/2, while single-loop Euclidean weighting cuts micro-CTC winding noise by 92.8% (e^(−2λ̃) = 3.72×10⁻⁴⁴ at λ̃ = 50).',
+          analogy: 'Twin glowing polarization analyzers linked by a symplectic spinor bridge, peaking right at 2.8284 at a 45° offset.',
+          formula: '½ Tr[Π_A ε Π_B^T ε†] = ¼(1 − AB a·b) ⇒ |S_CHSH| = 2√2;  single-loop e^(−2λ̃) = 3.72×10⁻⁴⁴'
+        },
+
+        // EMERGENT TIER (5)
+        {
+          id: 'B10', group: 'emerg', kicker: 'Emergent · B10', title: 'Four Forces & Skyrme Form Factor', hero: 'RMSE 0.0664 · P_M/P_A=n²',
+          color: '#00ff99', prov: 'Paper 8 Sec. 4.1 · Fig. 9', tab: 'lab3',
+          metric: 'Bag r_p = 0.7690 fm (R₉₀: 0.8532 fm) · RMSE 0.0664 · P_Mink/P_kin = n²',
+          prose: 'Recovers Einstein–Cartan gravity, real-current Maxwell electrodynamics, positive-energy SU(2) Skyrme confinement (0.7690 fm finite-bag BVP; 0.8532 fm at R₉₀ = a, Kelly RMSE = 0.0664, strong Π_Mr coupling e_Skyrme = 4.393), and Pin± weak localization alongside Topological Drag P_Mink/P_kin = n².',
+          analogy: 'Electron wavelets bouncing off a glowing 3D proton sphere alongside a laser pulse exciting gentle recoil waves inside optical glass.',
+          formula: 'L_Skyrme = +(1/32e²)Tr([L_μ,L_ν]²);  r_p^bag = 0.7690 fm (R₉₀: 0.8532);  P_Mink/P_kin = n²'
+        },
+        {
+          id: 'B11', group: 'emerg', kicker: 'Emergent · B11', title: 'Nuclear Integrals & AME2020', hero: 'a_C, a_A^kin · A* = 61.2',
+          color: '#00ff99', prov: 'Paper 8 Sec. 7 · Paper 9 Sec. 10', tab: 'lab3',
+          metric: 'Derived a_C = 0.7134, a_A^kin = 10.58 MeV · Semi-Emp. Drop 3.42% MARE',
+          prose: 'Six-dimensional spherical electrostatic and 3D spin-1/2 Pauli Fermi-gas integrals derive a_C = 0.71342 MeV and a_A^kin = 10.576 MeV (44.5% of a_A) with an a_V-independent Iron–Nickel stability peak A* = 61.16; paired with semi-empirical liquid-drop scaling postulates (a_V, a_S, a_A, a_P), 14-nucleus MARE is 3.42% (2.30% at a_P = 0).',
+          analogy: 'Clusters of cyan protons and amber neutrons climbing uphill toward the radiant Iron-56 and Nickel-62 summit.',
+          formula: 'Derived: a_C = 0.7134, a_A^kin = 10.58 MeV, A* = 61.16;  Semi-emp.: a_V=15.85, a_S=17.50, a_A=23.78'
+        },
+        {
+          id: 'B12', group: 'emerg', kicker: 'Emergent · B12', title: '19-Line NIST Optical Spectra', hero: '1.08% MARE (Low-E Ha)',
+          color: '#00ff99', prov: 'Paper 8 Sec. 4.3 · Fig. 11 · Paper 9 Sec. 9.3', tab: 'lab2',
+          metric: '1.08% MARE (19 Lines, Low-E Ha Ruler) · −5.36% Bare UV Scale',
+          prose: 'Relativistic Dirac–Fock plus RMBPT(2) dynamic core compliance with ruler-invariant transition ratios matches 19 vacuum D₁/D₂ lines across 10 ions (Z = 1–56) to 1.08% MARE under the low-energy Thomson Hartree ruler (45.5634 nm/Ha; bare tree-level E_h(α_TLM) = 28.7523 eV shifts bare wavelengths uniformly by −5.359%).',
+          analogy: 'A full-rainbow dual spectrograph lining up every element’s glowing spectral colors side-by-side with NIST.',
+          formula: '10 Ions (Z=1–56), 19 Lines: 1.08% MARE (45.5634 nm/Ha) | −5.359% bare UV (43.1215 nm/Ha)'
+        },
+        {
+          id: 'B13', group: 'emerg', kicker: 'Emergent · B13', title: 'X-Ray & Spinor Manifolds', hero: '0.425% NRMSE · 0.62% ⟨r⟩',
+          color: '#00ff99', prov: 'Paper 6 & Paper 8 Sec. 4.3', tab: 'lab2',
+          metric: 'ITC 0.425% NRMSE · ⟨r⟩ 0.62% · K-Edge 2.01% · −χ_dia 6.54%',
+          prose: 'Log-radial fish-eye spinor orbitals (converted with the low-energy Thomson Hartree ruler) match ITC Vol. C X-ray scattering across Z = 1–79 (exact f(0) = Z, 0.425% NRMSE), alongside 0.62% Desclaux valence radii, 2.01% K-edge binding, 6.54% noble-gas diamagnetism, and 11.00% core 2p splittings.',
+          analogy: 'Taking ultra-sharp X-ray shadow portraits of glowing electron clouds and their swirling cyan vorticity currents.',
+          formula: 'f(s) = 4π ∫ ρ_TLM(r) j₀(4πsr) r² dr,  f(0) = Z,  NRMSE = 0.425% (Low-E Ha ruler)'
+        },
+        {
+          id: 'B14', group: 'emerg', kicker: 'Emergent · B14', title: 'Dark Sector & Inner Wake Core', hero: 'Sheets 95.8–96% · Cal. 95.07%',
+          color: '#00ff99', prov: 'Paper 8 Sec. 4.2 · Fig. 10 · Paper 9 Sec. 5.4', tab: 'lab6',
+          metric: 'Sheets 95.83–96.00% (Calibrated 95.07%) · Inner γ_wake = −0.0013',
+          prose: 'One visible sheet across 24 active modes or 25 total sheets defines a zero-input dark share of 95.83%–96.00% (calibrated to Planck 2018 at 95.07% with κ = Λ = 1.0909×10⁻⁵² m⁻²), paired with inner-cored inter-sheet wakes (γ_wake = −0.0013) and Kibble–Zurek quench scaling (α_KZM = 0.6405).',
+          analogy: 'A sparkling spiral galaxy resting inside a warm gravitational cushion alongside a 100% balanced Planck energy ledger.',
+          formula: 'f_dark^sheets ∈ [23/24, 24/25];  calibrated κ = Λ = 1.0909×10⁻⁵² m⁻²;  α_KZM = 0.6405'
+        }
+      ];
+
+      const FALSIFIABLE_TESTS = [
+        {
+          id: 'FT1', name: 'Möbius Waveguide Shift', sig: 'Δω = πc / L_cav', tab: 'lab4',
+          prose: 'A twisted Möbius microwave or superconducting SQUID waveguide shifts its fundamental standing-wave frequency by Δω = πc / L_cav relative to an untwisted ring.',
+          analogy: 'A half-twisted flute tube whose lowest resonant note shifts by a crisp half-step.',
+          formula: 'Δω_Möbius = π c / L_cav,  exp[−λ̃(1 − cos Φ_γ)]',
+          svg: `<svg viewBox="0 0 36 36"><path d="M5,18 C5,9 15,9 18,18 C21,27 31,27 31,18 C31,9 21,9 18,18 C15,27 5,27 5,18 Z" fill="none" stroke="#00f2ff" stroke-width="2"/><circle cx="18" cy="18" r="2.6" fill="#facc15"/></svg>`
+        },
+        {
+          id: 'FT2', name: 'Dielectric Recoil Drag', sig: 'P_M / P_A = n² (2.56)', tab: 'lab3',
+          prose: 'Optical pulses entering high-index media partition momentum into Abraham wave transport plus Noether Minkowski substrate lattice drag (P_Mink/P_kin = n², yielding 2.5600 at n = 1.60).',
+          analogy: 'A boat gliding into deeper water transfers a measurable forward tug to the surrounding fluid.',
+          formula: 'P_drag = (n − n⁻¹) U / c,  P_Mink / P_kin = n²',
+          svg: `<svg viewBox="0 0 36 36"><rect x="14" y="7" width="15" height="22" rx="3" fill="rgba(0,242,255,0.16)" stroke="#00f2ff" stroke-width="1.5"/><line x1="4" y1="18" x2="32" y2="18" stroke="#facc15" stroke-width="2"/><path d="M27,14 L32,18 L27,22" fill="none" stroke="#facc15" stroke-width="1.8"/></svg>`
+        },
+        {
+          id: 'FT3', name: 'Gaia 3D Tidal Unlocking', sig: 'K_cpl = K_c = 0.3300', tab: 'lab5',
+          prose: 'Wide stellar streams and outer galactic disks mapped by Gaia DR3/DR4 display a crisp synchronization unlocking boundary where inter-sheet coupling crosses K_c = 0.3300.',
+          analogy: 'The outer shoreline of a whirlpool where synchronized currents release smoothly into open water.',
+          formula: 'K_cpl(r_edge) = K_c = 2 γ_ω = 0.3300',
+          svg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="18" cy="18" r="6" fill="rgba(0,255,153,0.2)" stroke="#00ff99" stroke-width="1.8"/><circle cx="28" cy="10" r="2.2" fill="#facc15"/></svg>`
+        },
+        {
+          id: 'FT4', name: 'SPARC 175-Galaxy Cores', sig: 'γ_wake = −0.0013', tab: 'lab6',
+          prose: 'Across 175 SPARC disk galaxies (calibrated Ω_DM/Ω_b = 5.3895), inner-cored 25-sheet gravitational wakes predict flat inner density slopes γ_wake → 0 paired with an extended pseudo-isothermal outer halo envelope.',
+          analogy: 'Checking 175 spinning cosmic pinwheels to confirm their inner halos stay smooth and flat-topped.',
+          formula: 'γ_wake(0.05 kpc) = −0.0013,  ρ_iso = ρ₀/(1 + r²/r_c²)',
+          svg: `<svg viewBox="0 0 36 36"><path d="M6,28 Q14,12 30,12" fill="none" stroke="#00ff99" stroke-width="2.2"/><path d="M6,28 L14,8 L30,20" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`
+        },
+        {
+          id: 'FT5', name: 'CMB Low-ℓ Parity & Dipole', sig: 'K³ Glide Parity', tab: 'lab6',
+          prose: 'Global non-orientable K³ glide identifications imprint a subtle odd-multipole parity preference in low-ℓ CMB maps paired with a local void-scale H₀ dipole.',
+          analogy: 'A faint mirror-echo pattern woven into the oldest baby picture of the sky.',
+          formula: 'K³ = ℝ³/Γ_K3 ⇒ Low-ℓ Odd Parity Preference',
+          svg: `<svg viewBox="0 0 36 36"><ellipse cx="18" cy="18" rx="14" ry="9" fill="rgba(250,204,21,0.14)" stroke="#facc15" stroke-width="1.6"/><path d="M8,18 Q18,10 28,18 Q18,26 8,18" fill="none" stroke="#00f2ff" stroke-width="1.3"/></svg>`
+        },
+        {
+          id: 'FT6', name: 'Euclid/LSST BPS Cores', sig: 'Quiescent BPS Lensing', tab: 'lab6',
+          prose: 'Wide-field weak gravitational lensing surveys (Euclid and Rubin LSST) can search for ultra-compact, electromagnetically silent quiescent BPS soliton cores.',
+          analogy: 'Spotting faint, silent glass marbles gently bending distant starlight across deep-sky photographs.',
+          formula: 'F^EM = 0,   BPS Ratio = 1.2315',
+          svg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12" fill="none" stroke="#00f2ff" stroke-width="1.4" stroke-dasharray="4 2"/><circle cx="18" cy="18" r="5" fill="rgba(255,0,170,0.22)" stroke="#ff00aa" stroke-width="1.6"/><circle cx="18" cy="18" r="1.8" fill="#fff"/></svg>`
+        }
+      ];
+
+      // Closed-form 1-loop QED vacuum-polarization helper (Paper 9, Sec. 9.1)
+      const ALPHA_UV_INV = 133.313345;
+      const ALPHA_COD_INV = 137.035999;
+      const MU_BAG_MEV = 6414.7;
+      const FIRST_GEN_SPEC = [
+        [0.51099895, 1.0, 1],
+        [306.28, 2.0 / 3.0, 3],
+        [306.28, 1.0 / 3.0, 3]
+      ];
+      const SM_3GEN_SPEC = [
+        [0.51099895, 1.0, 1],
+        [105.6583755, 1.0, 1],
+        [1776.86, 1.0, 1],
+        [280.0, 2.0 / 3.0, 3],
+        [280.0, 1.0 / 3.0, 3],
+        [450.0, 1.0 / 3.0, 3],
+        [1270.0, 2.0 / 3.0, 3],
+        [4180.0, 1.0 / 3.0, 3]
+      ];
+      function ivpClosed(r) {
+        if (r <= 1e-6) return 0.0;
+        const r2 = r * r;
+        return (1.0 / 3.0) * (4.0 / r2 - 5.0 / 3.0 + (2.0 * (r2 - 2.0) * Math.sqrt(4.0 + r2) / (r2 * r)) * Math.asinh(0.5 * r));
+      }
+      function vpSum(Qmev, spec) {
+        let s = 0.0;
+        for (let i = 0; i < spec.length; i++) {
+          const mf = spec[i][0], qf = spec[i][1], nc = spec[i][2];
+          s += (nc * qf * qf / Math.PI) * ivpClosed(Qmev / mf);
+        }
+        return s;
+      }
+      const ALPHA_1ST_IR_INV = ALPHA_UV_INV + vpSum(MU_BAG_MEV, FIRST_GEN_SPEC);
+
+      const NODE_MAP = {};
+      ROOTS.forEach(n => { n.tier = 1; NODE_MAP[n.id] = n; });
+      ENGINES.forEach(n => { n.tier = 2; NODE_MAP[n.id] = n; });
+      BENCHMARKS.forEach(n => { n.tier = 3; n.downstream = []; NODE_MAP[n.id] = n; });
+
+      const EDGES = [];
+      Object.values(NODE_MAP).forEach(n => {
+        (n.downstream || []).forEach(to => EDGES.push({ from: n.id, to }));
+      });
+
+      /* =========================================================================
+         3. BUILD DOM STRUCTURE
+      ========================================================================= */
+      function buildDOM() {
+        document.getElementById('milestones-grid').innerHTML = MILESTONES.map(m => `
+          <button type="button" class="ms-btn" data-ms="${m.id}">
+            <span class="ms-exp">${m.exp}</span>
+            <span class="ms-name">${m.name}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('tier1-grid').innerHTML = ROOTS.map(r => `
+          <article id="card-${r.id}" class="atlas-card root-card" data-id="${r.id}" tabindex="0">
+            <div class="canvas-wrap"><canvas id="cvs-${r.id}" data-drawer="${r.id}"></canvas></div>
+            <div class="card-foot">
+              <div class="card-foot-left">
+                <div class="card-kicker">${r.kicker}</div>
+                <h3 class="card-title">${r.title}</h3>
+              </div>
+              <span class="hero-badge" style="color:${r.color};background:${r.color}1a;border:1px solid ${r.color}55;">${r.hero}</span>
+            </div>
+          </article>
+        `).join('');
+
+        document.getElementById('tier2-grid').innerHTML = ENGINES.map(e => `
+          <article id="card-${e.id}" class="atlas-card engine-card" data-id="${e.id}" data-tab="${e.tab}" tabindex="0">
+            <div class="canvas-wrap"><canvas id="cvs-${e.id}" data-drawer="${e.id}"></canvas></div>
+            <div class="card-foot">
+              <div class="card-foot-left">
+                <div class="card-kicker">${e.kicker}</div>
+                <h3 class="card-title">${e.title}</h3>
+              </div>
+              <span class="hero-badge" style="color:${e.color};background:${e.color}1a;border:1px solid ${e.color}55;">${e.hero}</span>
+            </div>
+          </article>
+        `).join('');
+
+        document.getElementById('tier3-grid').innerHTML = BENCHMARKS.map(b => `
+          <article id="card-${b.id}" class="atlas-card bench-card g-${b.group}" data-id="${b.id}" data-group="${b.group}" data-tab="${b.tab}" tabindex="0">
+            <div class="canvas-wrap"><canvas id="cvs-${b.id}" data-drawer="${b.id}"></canvas></div>
+            <div class="card-foot">
+              <div class="card-foot-left">
+                <div class="card-kicker">${b.kicker}</div>
+                <h3 class="card-title">${b.title}</h3>
+              </div>
+              <span class="hero-badge" style="color:${b.color};background:${b.color}18;border:1px solid ${b.color}55;">${b.hero}</span>
+            </div>
+          </article>
+        `).join('');
+
+        document.getElementById('tests-grid').innerHTML = FALSIFIABLE_TESTS.map(ft => `
+          <div class="test-badge" data-ft="${ft.id}" tabindex="0">
+            <div class="test-svg">${ft.svg}</div>
+            <div class="test-txt">
+              <div class="test-name">${ft.name}</div>
+              <div class="test-sig">${ft.sig}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* =========================================================================
+         4. 23 FULL-SPECTRUM ANIMATED HIGH-DPI CANVAS DIORAMAS
+      ========================================================================= */
+      let globalT = 0;
+      const visibleCanvases = new Set();
+      const canvasSizes = new Map();
+
+      // Interactive drag-to-rotate state for Root 1 Klein bottle
+      let r1RotY = 0.25, r1RotX = 0.28, r1Drag = false, r1LX = 0, r1LY = 0;
+
+      // 270 multi-color Couette shear streamlines for Root 2
+      const shearPts = Array.from({ length: 270 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        speed: 0.7 + Math.random() * 0.9
+      }));
+
+      // 60 full-rainbow phase oscillators for E5 & B7 Quenching Synchronization
+      const quenchOsc = Array.from({ length: 60 }, (_, i) => ({
+        ang: Math.random() * Math.PI * 2,
+        rad: 0.26 + Math.random() * 0.66,
+        spd: (Math.random() - 0.5) * 2.1,
+        hue: Math.round((i / 60) * 360)
+      }));
+
+      function drawGrid(ctx, w, h, step = 28) {
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.34)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        for (let x = step; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+        for (let y = step; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+        ctx.stroke();
+      }
+
+      function drawTxt(ctx, text, x, y, color = '#94a3b8', align = 'left', size = 9.5) {
+        ctx.fillStyle = color;
+        ctx.font = `700 ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = align;
+        ctx.fillText(text, x, y);
+      }
+
+      const DRAWERS = {
+        /* ==================== TIER 1: 3 GEOMETRIC ROOTS ==================== */
+        R1(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h);
+          drawGrid(ctx, w, h, 30);
+          const cx = w * 0.48, cy = h * 0.52, sc = Math.min(w, h) * 0.165;
+          const ay = r1RotY + t * 0.38, ax = r1RotX;
+          const cyA = Math.cos(ay), syA = Math.sin(ay), cxA = Math.cos(ax), sxA = Math.sin(ax);
+
+          const pt = (u, v) => {
+            const r = 2.05;
+            const x0 = (r + Math.cos(u / 2) * Math.sin(v) - Math.sin(u / 2) * Math.sin(2 * v)) * Math.cos(u);
+            const y0 = (r + Math.cos(u / 2) * Math.sin(v) - Math.sin(u / 2) * Math.sin(2 * v)) * Math.sin(u);
+            const z0 = Math.sin(u / 2) * Math.sin(v) + Math.cos(u / 2) * Math.sin(2 * v);
+            const x1 = x0 * cyA - z0 * syA, z1 = x0 * syA + z0 * cyA;
+            const y2 = y0 * cxA - z1 * sxA, z2 = y0 * sxA + z1 * cxA;
+            const p = 4.6 / (5.8 - z2 * 0.45);
+            return { x: cx + x1 * sc * p, y: cy + y2 * sc * p, z: z2 };
+          };
+
+          const nu = 22, nv = 12, quads = [];
+          for (let i = 0; i < nu; i++) {
+            const u0 = (i / nu) * Math.PI * 2, u1 = ((i + 1) / nu) * Math.PI * 2;
+            for (let j = 0; j < nv; j++) {
+              const v0 = (j / nv) * Math.PI * 2, v1 = ((j + 1) / nv) * Math.PI * 2;
+              const a = pt(u0, v0), b = pt(u1, v0), c = pt(u1, v1), d = pt(u0, v1);
+              quads.push({ a, b, c, d, z: (a.z + b.z + c.z + d.z) * 0.25, frac: i / nu });
+            }
+          }
+          quads.sort((p, q) => p.z - q.z);
+          quads.forEach(q => {
+            const light = Math.max(0.2, Math.min(1, (q.z + 2.4) / 4.8));
+            const hue = (185 + q.frac * 195) % 360;
+            ctx.beginPath();
+            ctx.moveTo(q.a.x, q.a.y); ctx.lineTo(q.b.x, q.b.y); ctx.lineTo(q.c.x, q.c.y); ctx.lineTo(q.d.x, q.d.y);
+            ctx.closePath();
+            ctx.fillStyle = `hsla(${hue}, 92%, ${Math.round(38 + light * 28)}%, ${(0.18 + light * 0.28).toFixed(2)})`;
+            ctx.strokeStyle = `hsla(${hue}, 98%, 68%, ${(0.28 + light * 0.48).toFixed(2)})`;
+            ctx.lineWidth = 0.7;
+            ctx.fill(); ctx.stroke();
+          });
+
+          // Orbiting Planck internal-time clock ring (t_P = 5.3912e-44 s)
+          const rx = cx + Math.cos(t * 0.9) * sc * 2.5, ry = cy + Math.sin(t * 0.9) * sc * 0.95;
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.strokeStyle = '#ff00aa'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t * 5.2) * 11, Math.sin(t * 5.2) * 11); ctx.stroke();
+          ctx.restore();
+          drawTxt(ctx, 't_P = 5.3912e-44 s', rx, ry + 26, '#facc15', 'center', 8);
+        },
+
+        R2(ctx, w, h, t) {
+          ctx.fillStyle = 'rgba(3, 5, 10, 0.22)';
+          ctx.fillRect(0, 0, w, h);
+          const v1x = w * 0.34, v1y = h * 0.5, v2x = w * 0.66, v2y = h * 0.5;
+          [{ x: v1x, y: v1y, dir: 1, col: '#facc15' }, { x: v2x, y: v2y, dir: -1, col: '#00f2ff' }].forEach(v => {
+            for (let r = 12; r <= 44; r += 11) {
+              ctx.strokeStyle = v.col; ctx.globalAlpha = 0.42; ctx.lineWidth = r === 23 ? 2 : 1.1;
+              ctx.beginPath();
+              ctx.arc(v.x, v.y, r, t * 1.4 * v.dir + r * 0.1, t * 1.4 * v.dir + r * 0.1 + Math.PI * 1.45);
+              ctx.stroke();
+            }
+          });
+          ctx.globalAlpha = 1;
+
+          shearPts.forEach(p => {
+            const px = p.x * w, py = p.y * h, upper = py < h * 0.5;
+            let vx = (upper ? 2.3 : -2.3) * p.speed;
+            let vy = Math.sin(px * 0.03 + t * 1.5) * 0.35;
+            [[v1x, v1y, 1], [v2x, v2y, -1]].forEach(([cx, cy, dir]) => {
+              const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) + 12;
+              const sw = Math.exp(-d / 55) * 2.4 * dir;
+              vx -= (dy / d) * sw; vy += (dx / d) * sw;
+            });
+            const nx = px + vx, ny = py + vy;
+            ctx.strokeStyle = upper
+              ? lerpHex('#ff5500', '#facc15', 1 - (py / (h * 0.5)))
+              : lerpHex('#00f2ff', '#01579b', (py - h * 0.5) / (h * 0.5));
+            ctx.globalAlpha = 0.72; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx + vx * 2.2, ny + vy * 2.2); ctx.stroke();
+            p.x = (nx / w + 1) % 1; p.y = (ny / h + 1) % 1;
+          });
+          ctx.globalAlpha = 1;
+          drawTxt(ctx, 'Real Alignment I^μ = −(α/2β)j^μ', w * 0.5, h - 10, '#00ff99', 'center', 8.5);
+        },
+
+        R3(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h);
+          drawGrid(ctx, w, h, 30);
+          const cx = w * 0.44, baseY = h * 0.9, stepY = (h * 0.78) / 25, rx = Math.min(w * 0.29, 122), ry = 12;
+          for (let n = 1; n <= 25; n++) {
+            const col = getChromaticColor(n);
+            const y = baseY - (n - 1) * stepY + Math.sin(t * 2 + n * 0.3) * 1.3;
+            ctx.beginPath();
+            ctx.moveTo(cx, y - ry); ctx.lineTo(cx + rx, y); ctx.lineTo(cx, y + ry); ctx.lineTo(cx - rx, y);
+            ctx.closePath();
+            ctx.globalAlpha = (n === 12 || n === 25) ? 0.38 : 0.16; ctx.fillStyle = col; ctx.fill();
+            ctx.globalAlpha = (n === 12 || n === 25) ? 1.0 : 0.78; ctx.strokeStyle = col;
+            ctx.lineWidth = (n === 12 || n === 25) ? 2.2 : 1.0; ctx.stroke();
+            ctx.globalAlpha = 1;
+            if (n === 12) {
+              ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.ellipse(cx, y, rx * 0.48, ry * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+              const ex = cx + Math.cos(t * 3.4) * rx * 0.48, ey = y + Math.sin(t * 3.4) * ry * 0.65;
+              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex, ey, 3, 0, Math.PI * 2); ctx.fill();
+              drawTxt(ctx, 'n=12 Baryonic Anchor', cx + rx + 8, y + 3, '#00ff99', 'left', 8.5);
+            }
+          }
+          drawTxt(ctx, 'n=25 Global Regulator Mode', cx + rx + 8, baseY - 24 * stepY + 3, '#e2e8f0', 'left', 7.9);
+        },
+
+        /* ==================== TIER 2: 6 NATIVE TOPOLOGICAL ENGINES ==================== */
+        E1(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const x0 = 22, x1 = w - 18, yTop = 28, yBot = h - 28;
+          const mapY = a => yBot - ((a - 132.8) / (137.4 - 132.8)) * (yBot - yTop);
+
+          // CODATA Thomson reference line (137.0360)
+          const yCod = mapY(ALPHA_COD_INV);
+          ctx.strokeStyle = '#00ff99'; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x0, yCod); ctx.lineTo(x1, yCod); ctx.stroke(); ctx.setLineDash([]);
+          drawTxt(ctx, 'CODATA 137.0360', x1, yCod - 5, '#00ff99', 'right', 8.2);
+
+          // Dashed magenta External 3-Gen SM RG curve (crosses 133.3133 at mu* = 5.723 GeV)
+          ctx.strokeStyle = '#ff00aa'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          for (let i = 0; i <= 52; i++) {
+            const u = i / 52, q = Math.pow(10, -2 + u * (Math.log10(10000) + 2));
+            const aSm = ALPHA_COD_INV - vpSum(q, SM_3GEN_SPEC);
+            const px = x0 + u * (x1 - x0), py = mapY(Math.max(132.85, aSm));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+
+          // Solid cyan 1st-Gen TLM curve (e, u_3_1, d_3_1 from 6.415 GeV -> 135.923)
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          for (let i = 0; i <= 52; i++) {
+            const u = i / 52, q = Math.pow(10, -2 + u * (Math.log10(10000) + 2));
+            const a1 = ALPHA_1ST_IR_INV - vpSum(q, FIRST_GEN_SPEC);
+            const px = x0 + u * (x1 - x0), py = mapY(Math.max(132.85, a1));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Threshold & UV scale badges
+          const spanLog = Math.log10(10000) + 2;
+          [
+            { l: 'e', q: 0.511, c: '#00ff99', fn: q => ALPHA_1ST_IR_INV - vpSum(q, FIRST_GEN_SPEC) },
+            { l: 'u/d', q: 306.28, c: '#00f2ff', fn: q => ALPHA_1ST_IR_INV - vpSum(q, FIRST_GEN_SPEC) },
+            { l: 'μ*', q: 5723.2, c: '#facc15', fn: () => ALPHA_UV_INV },
+            { l: 'bag', q: 6414.7, c: '#ff00aa', fn: () => ALPHA_UV_INV }
+          ].forEach((b, idx) => {
+            const u = (Math.log10(b.q) + 2) / spanLog;
+            const bx = x0 + u * (x1 - x0), by = mapY(b.fn(b.q));
+            ctx.fillStyle = '#080d18'; ctx.strokeStyle = b.c; ctx.lineWidth = 1.7;
+            ctx.beginPath(); ctx.arc(bx, by, 9.5 + Math.sin(t * 2.8 + idx) * 1.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            drawTxt(ctx, b.l, bx, by + 3, '#ffffff', 'center', 7.8);
+          });
+          drawTxt(ctx, '1st-Gen 135.92 (70%)', x0, h - 10, '#00f2ff', 'left', 8.2);
+          drawTxt(ctx, 'Bag 6.41 GeV | SM μ* 5.72 GeV', x1, h - 10, '#facc15', 'right', 8.0);
+        },
+
+        E2(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          // Glowing 0_1 unknot on left (m_cover = 2)
+          const ux = w * 0.2, uy = h * 0.48;
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(ux, uy, 20, 0, Math.PI * 2); ctx.stroke();
+          drawTxt(ctx, '0₁ (m=2, 2π)', ux, uy + 32, '#00f2ff', 'center', 8.2);
+
+          // Rainbow helicity-shaded 3D tight 3_1 trefoil knot (m_cover = 1)
+          const cx = w * 0.64, cy = h * 0.48, sc = Math.min(w, h) * 0.13;
+          const N = 100, pts = [];
+          for (let i = 0; i < N; i++) {
+            const p = (i / N) * Math.PI * 2;
+            const x3 = Math.sin(p) + 2 * Math.sin(2 * p), y3 = Math.cos(p) - 2 * Math.cos(2 * p), z3 = -Math.sin(3 * p);
+            const xr = x3 * Math.cos(t * 0.85) - z3 * Math.sin(t * 0.85);
+            const zr = x3 * Math.sin(t * 0.85) + z3 * Math.cos(t * 0.85);
+            pts.push({ x: cx + xr * sc, y: cy + y3 * sc, z: zr, hue: (i / N) * 360 });
+          }
+          const segs = pts.map((p, i) => ({ a: p, b: pts[(i + 1) % N], z: p.z, hue: p.hue })).sort((u, v) => u.z - v.z);
+          segs.forEach(s => {
+            const lum = Math.max(0.35, (s.z + 2.5) / 5);
+            ctx.strokeStyle = `hsl(${s.hue}, 95%, ${Math.round(40 + lum * 28)}%)`;
+            ctx.lineWidth = 5.5 + lum * 3.5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(s.a.x, s.a.y); ctx.lineTo(s.b.x, s.b.y); ctx.stroke();
+          });
+          drawTxt(ctx, '3₁ (m=1, 16.372) / 0₁ (m=2, 2π) × 625 → 1798.15', w * 0.5, h - 10, '#facc15', 'center', 8.0);
+        },
+
+        E3(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const cx = w * 0.5, cy = h * 0.5, maxR = Math.min(w, h) * 0.43;
+          for (let k = 0; k < 3; k++) {
+            const f = 1 - ((t * 0.42 + k / 3) % 1);
+            ctx.strokeStyle = lerpHex('#4a148c', '#00f2ff', 1 - f); ctx.globalAlpha = (1 - f) * 0.7; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(cx, cy, maxR * 0.5 + f * maxR * 0.48, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 3]);
+          ctx.beginPath(); ctx.arc(cx, cy, maxR * 0.56, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          const pR = 16 + Math.sin(t * 3) * 2.5;
+          const pg = ctx.createRadialGradient(cx, cy, 2, cx, cy, pR);
+          pg.addColorStop(0, '#ffffff'); pg.addColorStop(0.5, '#ff00aa'); pg.addColorStop(1, 'rgba(255,0,170,0)');
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(cx, cy, pR, 0, Math.PI * 2); ctx.fill();
+          drawTxt(ctx, 'R_stable = 2.490 fm · Bag 0.7690 fm (R₉₀: 0.8532)', cx, h - 10, '#00ff99', 'center', 8.0);
+        },
+
+        E4(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const cx = w * 0.5, cy = h * 0.49, R = Math.min(w, h) * 0.4;
+          for (let n = 1; n <= 25; n++) {
+            const a0 = ((n - 1) / 25) * Math.PI * 2 - Math.PI / 2, a1 = (n / 25) * Math.PI * 2 - Math.PI / 2;
+            const col = getChromaticColor(n);
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, n === 12 ? R * 1.07 : R, a0, a1); ctx.closePath();
+            ctx.fillStyle = col; ctx.globalAlpha = n === 12 ? 0.78 : (n === 25 ? 0.55 : 0.42); ctx.fill();
+            ctx.globalAlpha = 0.95; ctx.strokeStyle = col; ctx.lineWidth = n === 12 ? 2.2 : 0.9; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          const sweep = t * 1.3 - Math.PI / 2;
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(sweep) * R, cy + Math.sin(sweep) * R); ctx.stroke();
+          ctx.fillStyle = '#03050a'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          drawTxt(ctx, 'n=12', cx, cy + 3, '#00ff99', 'center', 8.5);
+          drawTxt(ctx, 'Δλ₀ = 0.023960 eV · λ₁₂ = 0.2875 eV', cx, h - 8, '#facc15', 'center', 8.3);
+        },
+
+        E5(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const cx = w * 0.5, cy = h * 0.48, R = Math.min(w, h) * 0.36;
+          ctx.strokeStyle = 'rgba(0, 242, 255, 0.35)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+          const lock = 0.5 + 0.5 * Math.sin(t * 0.9);
+          quenchOsc.forEach((o, i) => {
+            const targetA = -Math.PI / 2 + ((i / 60) - 0.5) * 0.35;
+            const freeA = o.ang + t * o.spd;
+            const a = freeA * (1 - lock) + targetA * lock;
+            ctx.fillStyle = `hsl(${o.hue}, 95%, 62%)`;
+            ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 2.8, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - R * lock); ctx.stroke();
+          drawTxt(ctx, 'Ott–Antonsen 2K_c · 25.0× Dicke Gain', cx, h - 10, '#00ff99', 'center', 8.3);
+        },
+
+        E6(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const gx = w * 0.5, gy = h * 0.47;
+          const hg = ctx.createRadialGradient(gx, gy, 4, gx, gy, 62);
+          hg.addColorStop(0, '#fcffa4'); hg.addColorStop(0.28, '#dd513a99'); hg.addColorStop(0.62, '#420a6888'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(gx, gy, 62, 0, Math.PI * 2); ctx.fill();
+          for (let arm = 0; arm < 2; arm++) {
+            ctx.strokeStyle = arm === 0 ? '#00f2ff' : '#facc15'; ctx.lineWidth = 2.1;
+            ctx.beginPath();
+            for (let i = 0; i <= 34; i++) {
+              const a = (i / 34) * Math.PI * 2.3 + arm * Math.PI + t * 0.65;
+              const r = 4 + i * 1.25;
+              const px = gx + Math.cos(a) * r, py = gy + Math.sin(a) * r * 0.7;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          drawTxt(ctx, 'Calibrated κ = Λ = 1.0909e-52 · Inner γ = −0.0013', gx, h - 10, '#facc15', 'center', 8.1);
+        },
+
+        /* ==================== TIER 3: ALL 14 PAPER 8 BENCHMARKS ==================== */
+        B1(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const cx = w * 0.34, cy = h * 0.48, s = Math.min(w, h) * 0.24, a = t * 0.42, ca = Math.cos(a), sa = Math.sin(a);
+          const v = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x,y,z]) => {
+            const xr = x * ca - z * sa, zr = x * sa + z * ca, p = 3.2 / (4.5 - zr * 0.5);
+            return [cx + xr * s * p, cy + y * s * p];
+          });
+          ctx.strokeStyle = 'rgba(0,242,255,0.7)'; ctx.lineWidth = 1.4;
+          [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j]) => {
+            ctx.beginPath(); ctx.moveTo(v[i][0], v[i][1]); ctx.lineTo(v[j][0], v[j][1]); ctx.stroke();
+          });
+          ctx.fillStyle = 'rgba(250,204,21,0.22)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(v[0][0], v[0][1]); ctx.lineTo(v[2][0], v[2][1]); ctx.lineTo(v[6][0], v[6][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+          const rx0 = w * 0.62, rx1 = w - 16, ry = h * 0.5;
+          ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
+          drawTxt(ctx, 'Ω_K ≡ 0 (180° Flat)', (rx0 + rx1) / 2, ry - 10, '#00ff99', 'center', 8.8);
+        },
+
+        B2(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const x0 = 16, cw = w * 0.52;
+          for (let n = 1; n <= 25; n++) {
+            const bx = x0 + ((n - 1) / 25) * cw, bh = 16 + Math.abs(n - 25) * 3.1;
+            ctx.fillStyle = getChromaticColor(n); ctx.fillRect(bx, h - 28 - bh, Math.max(2.5, cw / 28), bh);
+          }
+          drawTxt(ctx, 'N−1 = 24 ⇒ N = 25', x0 + cw * 0.48, 22, '#00f2ff', 'center', 8.4);
+          const rx0 = w * 0.62, rx1 = w - 14, midY = h * 0.52;
+          ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40, px = rx0 + u * (rx1 - rx0), py = midY - Math.exp(-Math.pow((u - 0.35) / 0.2, 2)) * 44 * Math.cos(u * 18 - t * 4);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          drawTxt(ctx, 'm_ρ²=+2/α′ · Pin±', (rx0 + rx1) / 2, h - 10, '#00ff99', 'center', 8.3);
+        },
+
+        B3(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const lx0 = 16, lx1 = w * 0.46, y0 = h - 28;
+          for (let k = 0; k < 5; k++) {
+            ctx.strokeStyle = `hsl(${180 + k * 35}, 95%, 62%)`; ctx.lineWidth = 2; ctx.beginPath();
+            for (let i = 0; i <= 40; i++) {
+              const u = i / 40, px = lx0 + u * (lx1 - lx0), py = y0 - Math.pow(u * 3.5, 2) * Math.exp(-u * u * (3.5 + k * 0.6)) * 160;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          drawTxt(ctx, 'Dressed Radial UV', (lx0 + lx1) / 2, h - 10, '#00f2ff', 'center', 8.3);
+
+          const rx0 = w * 0.54, rx1 = w - 16, yTop = 28;
+          const mapY = a => y0 - ((a - 132.9) / (137.4 - 132.9)) * (y0 - yTop);
+          const yCod = mapY(ALPHA_COD_INV);
+          ctx.strokeStyle = '#00ff99'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(rx0, yCod); ctx.lineTo(rx1, yCod); ctx.stroke();
+
+          // Dashed magenta External 3-Gen SM RG curve
+          ctx.strokeStyle = '#ff00aa'; ctx.lineWidth = 1.9; ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40, q = Math.pow(10, -2 + u * (Math.log10(10000) + 2));
+            const px = rx0 + u * (rx1 - rx0), py = mapY(Math.max(132.95, ALPHA_COD_INV - vpSum(q, SM_3GEN_SPEC)));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+
+          // Solid cyan 1st-Gen TLM curve
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.5; ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40, q = Math.pow(10, -2 + u * (Math.log10(10000) + 2));
+            const px = rx0 + u * (rx1 - rx0), py = mapY(Math.max(132.95, ALPHA_1ST_IR_INV - vpSum(q, FIRST_GEN_SPEC)));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          const uA = 1 - ((t * 0.35) % 1), qA = Math.pow(10, -2 + uA * (Math.log10(10000) + 2));
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(rx0 + uA * (rx1 - rx0), mapY(Math.max(132.95, ALPHA_1ST_IR_INV - vpSum(qA, FIRST_GEN_SPEC))), 4.2, 0, Math.PI * 2); ctx.fill();
+          drawTxt(ctx, '1st-Gen 135.92 · SM μ*=5.72 GeV', (rx0 + rx1) / 2, h - 10, '#00ff99', 'center', 7.8);
+        },
+
+        B4(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const items = [
+            ['Ω_K', 0.0, '#00ff99'], ['X-Ray', 0.425, '#22d3ee'], ['α_1st⁻¹', -0.81, '#facc15'],
+            ['Sheets', 0.89, '#38bdf8'], ['NIST', 1.08, '#a855f7'], ['r_p R₉₀', 1.46, '#00ff99'],
+            ['m_p/m_e', -2.07, '#00f2ff'], ['Nuclear', 3.42, '#f59e0b']
+          ];
+          const midX = w * 0.54, scale = w * 0.095;
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(midX, 14); ctx.lineTo(midX, h - 22); ctx.stroke();
+          items.forEach(([lbl, val, col], idx) => {
+            const y = 24 + idx * 21, bw = val * scale * (0.94 + 0.06 * Math.sin(t * 2 + idx));
+            drawTxt(ctx, lbl, 14, y + 4, '#cbd5e1', 'left', 8.5);
+            ctx.fillStyle = col;
+            ctx.fillRect(bw >= 0 ? midX : midX + bw, y - 5, Math.max(3, Math.abs(bw)), 10);
+            drawTxt(ctx, `${val > 0 ? '+' : ''}${val}%`, w - 12, y + 4, col, 'right', 8);
+          });
+        },
+
+        B5(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const knots = [
+            { l: '0₁', m: '0.51', h: 22, c: '#00f2ff', lobes: 0 },
+            { l: '3₁', m: '918.9', h: 56, c: '#facc15', lobes: 3 },
+            { l: '4₁(2×)', m: '2151.8', h: 102, c: '#ff7b00', lobes: 4 },
+            { l: '5₁', m: '1356.1', h: 76, c: '#ff00aa', lobes: 5 }
+          ];
+          knots.forEach((k, i) => {
+            const kx = w * (0.14 + i * 0.24), baseY = h - 22;
+            const g = ctx.createLinearGradient(0, baseY - k.h, 0, baseY);
+            g.addColorStop(0, k.c + 'aa'); g.addColorStop(1, k.c + '18');
+            ctx.fillStyle = g; ctx.fillRect(kx - 18, baseY - k.h, 36, k.h);
+            ctx.strokeStyle = k.c; ctx.lineWidth = 1.4; ctx.strokeRect(kx - 18, baseY - k.h, 36, k.h);
+            const ky = baseY - k.h - 20;
+            ctx.strokeStyle = k.c; ctx.lineWidth = 2.4; ctx.beginPath();
+            for (let j = 0; j <= 56; j++) {
+              const p = (j / 56) * Math.PI * 2, r = 11.5 + (k.lobes ? Math.sin(k.lobes * p + t * 1.4) * 4.2 : 0);
+              const px = kx + Math.cos(p) * r, py = ky + Math.sin(p) * r;
+              if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath(); ctx.stroke();
+            drawTxt(ctx, k.l, kx, baseY + 12, k.c, 'center', 8.2);
+            drawTxt(ctx, k.m, kx, baseY - k.h + 12, '#ffffff', 'center', 7.6);
+          });
+        },
+
+        B6(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const pk = 30 + ((t * 58) % (w * 0.66));
+          const grad = ctx.createLinearGradient(16, 0, w * 0.78, 0);
+          grad.addColorStop(0, '#00f2ff'); grad.addColorStop(0.5, '#facc15'); grad.addColorStop(1, '#ff00aa');
+          ctx.strokeStyle = grad; ctx.lineWidth = 2.8; ctx.beginPath();
+          for (let x = 16; x <= w * 0.78; x += 3) {
+            const d = (x - pk) / 26, py = h * 0.56 - Math.exp(-d * d) * 54 * (0.7 + 0.3 * Math.cos(x * 0.3 - t * 5));
+            if (x === 16) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+          const gx = w - 34;
+          ctx.fillStyle = '#00ff99'; ctx.fillRect(gx, 24, 16, h - 54);
+          drawTxt(ctx, '1.000', gx + 8, 18, '#00ff99', 'center', 8.5);
+          drawTxt(ctx, 'Noether ∇·J=0 · ⟨I_∥,I_⊥⟩=4.37e-20', w * 0.42, h - 10, '#00f2ff', 'center', 8.0);
+        },
+
+        B7(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const lx = w * 0.25, rx = w * 0.75, cy = h * 0.49, R = Math.min(w, h) * 0.33;
+          ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.arc(lx, cy, R, 0, Math.PI * 2); ctx.stroke();
+          quenchOsc.forEach(o => {
+            const a = o.ang + t * o.spd;
+            ctx.fillStyle = `hsl(${o.hue}, 95%, 60%)`;
+            ctx.beginPath(); ctx.arc(lx + Math.cos(a) * R * o.rad, cy + Math.sin(a) * R * o.rad, 2.4, 0, Math.PI * 2); ctx.fill();
+          });
+          drawTxt(ctx, 'Unsync (K=0)', lx, h - 10, '#facc15', 'center', 8.3);
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(lx + R + 6, cy); ctx.lineTo(rx - R - 6, cy); ctx.stroke();
+          drawTxt(ctx, 'K_c=0.33', w * 0.5, cy - 8, '#facc15', 'center', 8);
+          ctx.strokeStyle = 'rgba(0,255,153,0.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(rx, cy, R, 0, Math.PI * 2); ctx.stroke();
+          quenchOsc.forEach((o, i) => {
+            const a = -Math.PI / 2 + ((i / 60) - 0.5) * 0.5 + Math.sin(t * 2) * 0.08;
+            ctx.fillStyle = `hsl(${o.hue}, 95%, 62%)`;
+            ctx.beginPath(); ctx.arc(rx + Math.cos(a) * R * 0.72, cy + Math.sin(a) * R * 0.72, 2.8, 0, Math.PI * 2); ctx.fill();
+          });
+          drawTxt(ctx, 'E_f^KL=0.5097 (η=1.3152)', rx, h - 10, '#00ff99', 'center', 8.0);
+        },
+
+        B8(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const fx = w * 0.34, fy = h * 0.5;
+          for (let k = -2; k <= 2; k++) {
+            ctx.strokeStyle = k === 0 ? '#facc15' : 'rgba(255, 123, 0, 0.55)'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(fx + k * 22, 18); ctx.quadraticCurveTo(fx + k * 5, fy, fx + k * 22, h - 24); ctx.stroke();
+          }
+          const cg = ctx.createRadialGradient(fx, fy, 2, fx, fy, 26);
+          cg.addColorStop(0, '#00f2ff'); cg.addColorStop(0.55, 'rgba(255,0,170,0.55)'); cg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(fx, fy, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
+          drawTxt(ctx, 'SI Ratio 4/(1+3w) > 1', fx, h - 9, '#00f2ff', 'center', 8.2);
+          const bx = w * 0.74, by = h * 0.44;
+          ctx.fillStyle = 'rgba(74, 20, 140, 0.38)'; ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.ellipse(bx, h - 34, 44, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI + t * 0.6;
+            ctx.strokeStyle = i % 2 ? '#00ff99' : '#ffffff'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.ellipse(bx, by, 22 * Math.abs(Math.cos(a)) + 6, 22, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+          drawTxt(ctx, 'Quiescent BPS (12.00 u)', bx, h - 9, '#00ff99', 'center', 8.2);
+        },
+
+        B9(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const ax = w * 0.2, bx = w * 0.8, ty = 46;
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(ax, ty, 17, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#ff00aa'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(bx, ty, 17, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.8; ctx.beginPath();
+          for (let x = ax + 19; x <= bx - 19; x += 4) {
+            const py = ty + Math.sin(x * 0.14 - t * 4) * 7;
+            if (x === ax + 19) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+          const yBot = h - 22, yTop = 90, yClass = yBot - (2 / 3) * (yBot - yTop), yTsir = yBot - (2.8284 / 3) * (yBot - yTop);
+          ctx.strokeStyle = '#ff7b00'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(16, yClass); ctx.lineTo(w - 16, yClass); ctx.stroke();
+          ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(16, yTsir); ctx.lineTo(w - 16, yTsir); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.5; ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const rad = ((i / 60) * 90) * Math.PI / 180, s = Math.abs(3 * Math.cos(rad) - Math.cos(3 * rad));
+            const px = 16 + (i / 60) * (w - 32), py = yBot - (s / 3) * (yBot - yTop);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          drawTxt(ctx, 'SU(2) Holonomy 2√2 = 2.8284 · 92.8% Filter', w * 0.5, h - 8, '#facc15', 'center', 8.0);
+        },
+
+        B10(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const x0 = 24, x1 = w - 18, y0 = h - 26, y1 = 24;
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.5; ctx.beginPath();
+          KELLY_DATA.forEach((d, i) => {
+            const px = x0 + (d.q2 / 1.5) * (x1 - x0), py = y0 - d.skyrme * (y0 - y1);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          KELLY_DATA.forEach(d => {
+            const px = x0 + (d.q2 / 1.5) * (x1 - x0), py = y0 - d.kelly * (y0 - y1);
+            ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+          });
+          const pulseX = x0 + ((t * 55) % (x1 - x0));
+          ctx.fillStyle = '#00ff99'; ctx.beginPath(); ctx.arc(pulseX, 24, 3, 0, Math.PI * 2); ctx.fill();
+          drawTxt(ctx, 'Bag 0.769 fm | R₉₀ 0.853 fm vs Kelly (RMSE 0.0664)', w * 0.5, h - 10, '#00ff99', 'center', 7.8);
+        },
+
+        B11(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const x0 = 20, x1 = w - 18, y0 = h - 28, y1 = 28;
+          const ba = z => {
+            const A = 2 * z + 0.015 * Math.pow(z, 1.82);
+            return Math.max(5.5, (15.852 * A - 17.503 * Math.pow(A, 2 / 3) - 0.7134 * z * (z - 1) / Math.pow(A, 1 / 3) - 23.778 * Math.pow(A - 2 * z, 2) / A) / A);
+          };
+          const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+          grad.addColorStop(0, '#420a68'); grad.addColorStop(0.22, '#facc15'); grad.addColorStop(0.6, '#ff00aa'); grad.addColorStop(1, '#00f2ff');
+          ctx.beginPath(); ctx.moveTo(x0, y0);
+          for (let z = 2; z <= 118; z += 2) ctx.lineTo(x0 + ((z - 2) / 116) * (x1 - x0), y0 - ((ba(z) - 5.5) / 3.8) * (y0 - y1));
+          ctx.lineTo(x1, y0); ctx.closePath();
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.12)'; ctx.fill();
+          ctx.strokeStyle = grad; ctx.lineWidth = 2.8; ctx.stroke();
+          const fx = x0 + (24 / 116) * (x1 - x0), fy = y0 - ((8.79 - 5.5) / 3.8) * (y0 - y1);
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(fx, fy, 4.5 + Math.sin(t * 3) * 1.2, 0, Math.PI * 2); ctx.fill();
+          drawTxt(ctx, 'A*=61.2 Peak', fx + 10, fy - 3, '#facc15', 'left', 8.3);
+          drawTxt(ctx, 'Derived a_C, a_A^kin + Semi-Emp. · 3.42% MARE', w * 0.5, h - 10, '#00ff99', 'center', 8.0);
+        },
+
+        B12(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const x0 = 16, x1 = w - 16, bw = x1 - x0;
+          const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+          grad.addColorStop(0, 'rgba(148,74,248,0.28)'); grad.addColorStop(0.25, 'rgba(59,130,246,0.28)');
+          grad.addColorStop(0.48, 'rgba(0,255,153,0.28)'); grad.addColorStop(0.64, 'rgba(250,204,21,0.28)');
+          grad.addColorStop(0.84, 'rgba(255,16,32,0.28)'); grad.addColorStop(1, 'rgba(155,20,38,0.28)');
+          ctx.fillStyle = grad; ctx.fillRect(x0, 26, bw, 56); ctx.fillRect(x0, 94, bw, 56);
+          NIST_TABLE1.forEach(ion => {
+            const xn = x0 + ((ion.nist - 250) / 640) * bw, xt = x0 + ((ion.dyn - 250) / 640) * bw;
+            const col = wlToRgb(ion.nist);
+            ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(xn, 26); ctx.lineTo(xn, 82); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(xt, 94); ctx.lineTo(xt, 150); ctx.stroke();
+          });
+          ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(x0 + ((t * 68) % bw), 26, 2, 124);
+          drawTxt(ctx, 'NIST ASD (Top) vs TLM 10 Ions (Low-E Ha 1.08%; Bare UV −5.36%)', w * 0.5, 17, '#00ff99', 'center', 7.7);
+          drawTxt(ctx, '279.6 nm (Mg II) ————— 852.3 nm (Cs I)', w * 0.5, h - 10, '#cbd5e1', 'center', 8);
+        },
+
+        B13(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const cx = w * 0.34, cy = h * 0.49, R = Math.min(w, h) * 0.39;
+          for (let i = 18; i >= 1; i--) {
+            ctx.fillStyle = infernoColor(1 - i / 18);
+            ctx.beginPath(); ctx.arc(cx, cy, R * (i / 18), 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(cx, cy, R * 0.55, t * 1.2, t * 1.2 + Math.PI * 1.4); ctx.stroke();
+          const x0 = w * 0.6, x1 = w - 14, y0 = h - 26, y1 = 26;
+          ['#ff00aa', '#a855f7', '#00f2ff', '#00ff99', '#facc15'].forEach((c, idx) => {
+            ctx.strokeStyle = c; ctx.lineWidth = 1.9; ctx.beginPath();
+            for (let i = 0; i <= 25; i++) {
+              const s = (i / 25) * 2, f = 1 / Math.pow(1 + Math.pow(s * (0.7 + idx * 0.25), 1.5), 1.2);
+              const px = x0 + (i / 25) * (x1 - x0), py = y0 - f * ((y0 - y1) * (1 - idx * 0.14));
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          });
+          drawTxt(ctx, 'ITC 0.425% · ⟨r⟩ 0.62%', (x0 + x1) / 2, h - 10, '#00f2ff', 'center', 8.2);
+        },
+
+        B14(ctx, w, h, t) {
+          ctx.clearRect(0, 0, w, h); drawGrid(ctx, w, h, 26);
+          const gx = w * 0.28, gy = h * 0.45;
+          const hg = ctx.createRadialGradient(gx, gy, 4, gx, gy, 52);
+          hg.addColorStop(0, '#fcffa4'); hg.addColorStop(0.25, '#dd513a99'); hg.addColorStop(0.6, '#420a6888'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(gx, gy, 52, 0, Math.PI * 2); ctx.fill();
+          for (let arm = 0; arm < 2; arm++) {
+            ctx.strokeStyle = arm === 0 ? '#00f2ff' : '#facc15'; ctx.lineWidth = 1.9; ctx.beginPath();
+            for (let i = 0; i <= 30; i++) {
+              const a = (i / 30) * Math.PI * 2.2 + arm * Math.PI + t * 0.65, r = 4 + i * 1.1;
+              const px = gx + Math.cos(a) * r, py = gy + Math.sin(a) * r * 0.72;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          const x0 = w * 0.56, x1 = w - 16, y0 = h - 46, y1 = 26;
+          ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + 24, y1 + 12, x1, y0 - 8); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + 22, y1 + 16, x1, y1 + 16); ctx.stroke();
+          const bx = 18, bw = w - 36, by = h - 22;
+          ctx.fillStyle = '#00f2ff'; ctx.fillRect(bx, by, bw * 0.0493, 9);
+          ctx.fillStyle = '#a855f7'; ctx.fillRect(bx + bw * 0.0493, by, bw * 0.2657, 9);
+          ctx.fillStyle = '#ff9800'; ctx.fillRect(bx + bw * 0.315, by, bw * 0.685, 9);
+          drawTxt(ctx, 'Sheets 95.8–96% (Cal. 95.07%) · γ_wake = −0.0013', w * 0.5, by - 5, '#facc15', 'center', 7.8);
+        }
+      };
+
+      function resizeCanvas(c) {
+        const r = c.getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.round(r.width * dpr);
+        c.height = Math.round(r.height * dpr);
+        canvasSizes.set(c, { w: r.width, h: r.height, dpr });
+      }
+
+      function setupCanvasObservers() {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) visibleCanvases.add(e.target);
+            else visibleCanvases.delete(e.target);
+          });
+        }, { rootMargin: '80px' });
+        const ro = new ResizeObserver(entries => entries.forEach(e => resizeCanvas(e.target)));
+        document.querySelectorAll('canvas[data-drawer]').forEach(c => {
+          resizeCanvas(c); io.observe(c); ro.observe(c);
+        });
+      }
+
+      function renderLoop() {
+        globalT += 0.016;
+        visibleCanvases.forEach(c => {
+          const sz = canvasSizes.get(c), fn = DRAWERS[c.dataset.drawer];
+          if (!sz || !fn) return;
+          const ctx = c.getContext('2d');
+          ctx.setTransform(sz.dpr, 0, 0, sz.dpr, 0, 0);
+          fn(ctx, sz.w, sz.h, globalT);
+        });
+        requestAnimationFrame(renderLoop);
+      }
+
+      /* =========================================================================
+         5. DYNAMIC SVG FIBER-OPTIC CAUSAL CONDUITS
+      ========================================================================= */
+      let lockedNode = null, lockedMS = null, activeSet = null;
+
+      function getCausalChain(startId) {
+        const set = new Set([startId]), down = [startId], up = [startId];
+        while (down.length) {
+          const cur = down.shift();
+          EDGES.forEach(e => { if (e.from === cur && !set.has(e.to)) { set.add(e.to); down.push(e.to); } });
+        }
+        while (up.length) {
+          const cur = up.shift();
+          EDGES.forEach(e => { if (e.to === cur && !set.has(e.from)) { set.add(e.from); up.push(e.from); } });
+        }
+        return set;
+      }
+
+      function drawConduits() {
+        const stage = document.getElementById('pipeline-stage'), svg = document.getElementById('conduit-svg'), grp = document.getElementById('conduit-group');
+        if (!stage || !svg || !grp) return;
+        const sr = stage.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+        grp.innerHTML = '';
+
+        EDGES.forEach((edge, idx) => {
+          const a = document.getElementById(`card-${edge.from}`), b = document.getElementById(`card-${edge.to}`);
+          if (!a || !b || b.classList.contains('is-hidden')) return;
+          const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+          const x1 = ar.left - sr.left + ar.width * 0.5, y1 = ar.bottom - sr.top;
+          const x2 = br.left - sr.left + br.width * 0.5, y2 = br.top - sr.top;
+          const dy = Math.max(36, (y2 - y1) * 0.5);
+          const d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+
+          const fT = NODE_MAP[edge.from].tier, tT = NODE_MAP[edge.to].tier;
+          const grad = fT === 1 && tT === 2 ? 'url(#cg-12)' : (fT === 2 ? 'url(#cg-23)' : 'url(#cg-13)');
+          const pCol = fT === 2 ? '#00ff99' : '#00f2ff';
+
+          const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          base.setAttribute('d', d); base.setAttribute('class', 'conduit-base');
+          base.setAttribute('data-from', edge.from); base.setAttribute('data-to', edge.to);
+          base.setAttribute('stroke', grad); base.setAttribute('stroke-width', '1.3'); base.setAttribute('opacity', '0.18');
+
+          const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          pulse.setAttribute('d', d); pulse.setAttribute('class', 'conduit-pulse');
+          pulse.setAttribute('data-from', edge.from); pulse.setAttribute('data-to', edge.to);
+          pulse.setAttribute('stroke', pCol); pulse.setAttribute('stroke-width', '1.9'); pulse.setAttribute('opacity', '0.32');
+          pulse.style.animationDelay = `${(idx % 8) * -0.32}s`;
+
+          grp.appendChild(base); grp.appendChild(pulse);
+        });
+        applyHighlight(activeSet);
+      }
+
+      function applyHighlight(set) {
+        const cards = document.querySelectorAll('.atlas-card'), bases = document.querySelectorAll('.conduit-base'), pulses = document.querySelectorAll('.conduit-pulse');
+        if (!set) {
+          cards.forEach(c => c.classList.remove('dimmed', 'lit'));
+          bases.forEach(p => { p.setAttribute('opacity', '0.18'); p.setAttribute('stroke-width', '1.3'); });
+          pulses.forEach(p => { p.setAttribute('opacity', '0.32'); p.setAttribute('stroke-width', '1.9'); });
+          return;
+        }
+        cards.forEach(c => { const lit = set.has(c.dataset.id); c.classList.toggle('lit', lit); c.classList.toggle('dimmed', !lit); });
+        bases.forEach(p => { const lit = set.has(p.dataset.from) && set.has(p.dataset.to); p.setAttribute('opacity', lit ? '0.88' : '0.04'); p.setAttribute('stroke-width', lit ? '2.3' : '1'); });
+        pulses.forEach(p => { const lit = set.has(p.dataset.from) && set.has(p.dataset.to); p.setAttribute('opacity', lit ? '1' : '0.02'); p.setAttribute('stroke-width', lit ? '2.6' : '1'); });
+      }
+
+      function resetFocus() {
+        lockedNode = null; lockedMS = null; activeSet = null;
+        document.querySelectorAll('.ms-btn').forEach(b => b.classList.remove('active'));
+        applyHighlight(null);
+        document.getElementById('ribbon-status').textContent = 'Hover any diorama for plain-English guide • Click any Engine or Benchmark to launch its Lab';
+      }
+
+      /* =========================================================================
+         6. SMART FLOATING ROLLOVER TOOLTIP
+      ========================================================================= */
+      const tt = document.getElementById('smart-tooltip');
+
+      function showTooltip(e, data, ctaText) {
+        document.getElementById('tt-bar').style.background = data.color || '#00f2ff';
+        document.getElementById('tt-kicker').textContent = data.kicker || 'TLM Library v2';
+        document.getElementById('tt-kicker').style.color = data.color || '#00f2ff';
+        document.getElementById('tt-prov').textContent = data.prov || '';
+        document.getElementById('tt-title').textContent = data.title;
+        document.getElementById('tt-metric').textContent = data.metric || data.hero || '';
+        document.getElementById('tt-prose').textContent = data.prose;
+        document.getElementById('tt-analogy').textContent = data.analogy;
+        const fEl = document.getElementById('tt-formula');
+        if (data.formula) { fEl.textContent = data.formula; fEl.classList.add('has-f'); }
+        else { fEl.classList.remove('has-f'); }
+        document.getElementById('tt-cta').textContent = ctaText || 'Click to open Verification Lab →';
+        tt.classList.add('visible'); tt.setAttribute('aria-hidden', 'false');
+        moveTooltip(e);
+      }
+
+      function moveTooltip(e) {
+        const pad = 14, r = tt.getBoundingClientRect();
+        let x = e.clientX + 18, y = e.clientY + 18;
+        if (x + r.width + pad > window.innerWidth) x = e.clientX - r.width - 18;
+        if (y + r.height + pad > window.innerHeight) y = e.clientY - r.height - 18;
+        tt.style.left = `${Math.max(pad, Math.min(x, window.innerWidth - r.width - pad))}px`;
+        tt.style.top = `${Math.max(pad, Math.min(y, window.innerHeight - r.height - pad))}px`;
+      }
+
+      function hideTooltip() {
+        tt.classList.remove('visible'); tt.setAttribute('aria-hidden', 'true');
+      }
+
+      /* =========================================================================
+         7. INTERACTIVE 6-TAB VERIFICATION LAB MODAL (VERIFIED LIBRARY v2)
+      ========================================================================= */
+      const LAB_TITLES = {
+        lab1: '1. 1-Loop QED VP Audit & Spin-1/2 Knots (133.31 → 135.92 / SM 5.72 GeV)',
+        lab2: '2. NIST 10-Ion Optical Spectra & Dual Hartree Ruler (Paper 6 Table 1)',
+        lab3: '3. Skyrme Proton (Bag 0.7690 / R₉₀ 0.8532 fm) & Nuclear Integrals',
+        lab4: '4. SU(2) Spinor Bell–CHSH Holonomy & Single-Loop CTC Filter',
+        lab5: '5. 25-Sheet Chromatic Stack & Ott–Antonsen Quenching',
+        lab6: '6. Inner-Cored Dark Wake & SI Spin-Torsion Bounce (4/(1+3w))'
+      };
+
+      function openLab(tabId = 'lab1') {
+        const validTab = LAB_TITLES[tabId] ? tabId : 'lab1';
+        hideTooltip();
+        document.getElementById('lab-modal').classList.add('open');
+        renderLabTab(validTab);
+      }
+
+      function closeLab() {
+        document.getElementById('lab-modal').classList.remove('open');
+        syncUrlLabParam(null);
+      }
+
+      function renderLabTab(tabId) {
+        const validTab = LAB_TITLES[tabId] ? tabId : 'lab1';
+        document.getElementById('lab-title').textContent = LAB_TITLES[validTab];
+        document.querySelectorAll('.lab-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === validTab));
+        if (document.getElementById('lab-modal').classList.contains('open')) {
+          syncUrlLabParam(validTab);
+        }
+        const body = document.getElementById('lab-body');
+        if (validTab === 'lab1') buildLab1(body);
+        else if (validTab === 'lab2') buildLab2(body);
+        else if (validTab === 'lab3') buildLab3(body);
+        else if (validTab === 'lab4') buildLab4(body);
+        else if (validTab === 'lab5') buildLab5(body);
+        else buildLab6(body);
+      }
+
+      // TAB 1: Closed-Form 1-Loop QED VP Audit & Spin-1/2 Knots
+      function buildLab1(body) {
+        body.innerHTML = `
+          <div class="lab-2col">
+            <div class="lab-box">
+              <div class="lab-row">
+                <label for="t1-q" style="color:var(--muted);">Momentum Scale Q: <strong id="t1-qv" style="color:var(--cyan);">0.01 MeV</strong></label>
+                <span>1st-Gen: <strong id="t1-a1" style="color:var(--cyan);">135.9227</strong> | SM RG: <strong id="t1-asm" style="color:var(--magenta);">137.0360</strong></span>
+              </div>
+              <input id="t1-q" type="range" min="0" max="100" value="0" class="sim-slider"/>
+              <canvas id="t1-cvs" width="520" height="200" style="width:100%;height:195px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+            <div class="lab-box">
+              <div class="kpi-grid">
+                <div class="kpi-tile"><div class="kpi-l">1st-Gen TLM α_1st⁻¹(0)</div><div class="kpi-v" style="color:var(--cyan);">135.923</div><div class="kpi-l">+2.609 (70% shift @ 6.415 GeV)</div></div>
+                <div class="kpi-tile"><div class="kpi-l">External 3-Gen SM μ*</div><div class="kpi-v" style="color:var(--magenta);">5.7232 GeV</div><div class="kpi-l">Crosses α_TLM⁻¹ = 133.3133</div></div>
+                <div class="kpi-tile"><div class="kpi-l">Spin-1/2 Mass Ratio</div><div class="kpi-v" style="color:var(--gold);">1798.15</div><div class="kpi-l">m_cover = (2, 1) · −2.07% CODATA</div></div>
+                <div class="kpi-tile"><div class="kpi-l">4₁ Spinor Double Cover</div><div class="kpi-v" style="color:var(--emerald);">2151.8 MeV</div><div class="kpi-l">b(4₁)=3, m=2 (+134.2% vs 3₁)</div></div>
+              </div>
+            </div>
+          </div>`;
+        const sl = document.getElementById('t1-q'), ctx = document.getElementById('t1-cvs').getContext('2d');
+        const spanLog = Math.log10(10000) + 2;
+        const mapY = a => 176 - ((a - 132.8) / (137.4 - 132.8)) * 150;
+        const upd = () => {
+          const u = Number(sl.value) / 100;
+          const q = Math.pow(10, -2 + u * spanLog);
+          const a1 = ALPHA_1ST_IR_INV - vpSum(q, FIRST_GEN_SPEC);
+          const asm = ALPHA_COD_INV - vpSum(q, SM_3GEN_SPEC);
+          document.getElementById('t1-qv').textContent = q >= 1000 ? `${(q / 1000).toFixed(3)} GeV` : `${q.toFixed(2)} MeV`;
+          document.getElementById('t1-a1').textContent = a1.toFixed(4);
+          document.getElementById('t1-asm').textContent = asm.toFixed(4);
+
+          ctx.clearRect(0, 0, 520, 200);
+          const yC = mapY(ALPHA_COD_INV);
+          ctx.strokeStyle = '#00ff99'; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(36, yC); ctx.lineTo(500, yC); ctx.stroke();
+
+          // Dashed magenta External 3-Gen SM RG curve
+          ctx.strokeStyle = '#ff00aa'; ctx.lineWidth = 2.2; ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const ui = i / 64, qi = Math.pow(10, -2 + ui * spanLog);
+            const px = 36 + ui * 464, py = mapY(Math.max(132.85, ALPHA_COD_INV - vpSum(qi, SM_3GEN_SPEC)));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+
+          // Solid cyan 1st-Gen TLM curve
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.8; ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const ui = i / 64, qi = Math.pow(10, -2 + ui * spanLog);
+            const px = 36 + ui * 464, py = mapY(Math.max(132.85, ALPHA_1ST_IR_INV - vpSum(qi, FIRST_GEN_SPEC)));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = '#00f2ff'; ctx.beginPath(); ctx.arc(36 + u * 464, mapY(Math.max(132.85, a1)), 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(36 + u * 464, mapY(Math.max(132.85, asm)), 5.5, 0, Math.PI * 2); ctx.fill();
+        };
+        sl.addEventListener('input', upd); upd();
+      }
+
+      // TAB 2: NIST 10-Ion Optical Spectra & Dual Hartree Ruler (Paper 6 Table 1 & Paper 9 Sec. 9.3)
+      function buildLab2(body) {
+        let mode = 'dyn', ruler = 'lowE', sel = 4;
+        const HA_LOW_NM = 45.563352529;
+        const HA_UV_NM = 43.12152;
+        body.innerHTML = `
+          <div class="lab-box">
+            <div class="lab-row">
+              <div class="chip-row" id="t2-ions">${NIST_TABLE1.map((x, i) => `<button type="button" class="sim-chip ${i === 4 ? 'active' : ''}" data-i="${i}">${x.id}</button>`).join('')}</div>
+              <div class="chip-row">
+                <button type="button" class="sim-chip active" id="t2-dyn">RMBPT(2) Dynamic (1.09% D₂)</button>
+                <button type="button" class="sim-chip" id="t2-frz">Frozen Core (9.71% D₂)</button>
+                <button type="button" class="sim-chip active" id="t2-ruler">Low-E Thomson Ha (45.5634 nm)</button>
+              </div>
+            </div>
+            <div id="t2-info" class="lab-row"></div>
+            <canvas id="t2-cvs" width="900" height="150" style="width:100%;height:150px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+          </div>`;
+        const ctx = document.getElementById('t2-cvs').getContext('2d');
+        const rulerBtn = document.getElementById('t2-ruler');
+        const render = () => {
+          const ion = NIST_TABLE1[sel];
+          const baseNm = mode === 'dyn' ? ion.dyn : ion.frozen;
+          const dEHa = HA_LOW_NM / baseNm; // Ruler-invariant dimensionless reduced-mass Hartree interval
+          const pred = ruler === 'lowE' ? baseNm : baseNm * (HA_UV_NM / HA_LOW_NM);
+          const err = (((pred - ion.nist) / ion.nist) * 100).toFixed(2), col = wlToRgb(ion.nist);
+
+          document.querySelectorAll('#t2-ions .sim-chip').forEach((b, k) => b.classList.toggle('active', k === sel));
+          document.getElementById('t2-dyn').classList.toggle('active', mode === 'dyn');
+          document.getElementById('t2-frz').classList.toggle('active', mode === 'frozen');
+          rulerBtn.textContent = ruler === 'lowE'
+            ? 'Ruler: Low-E Thomson Ha (45.5634 nm)'
+            : 'Ruler: Bare UV Tree-Level Ha (43.1215 nm, −5.36%)';
+          rulerBtn.classList.toggle('active', true);
+
+          document.getElementById('t2-info').innerHTML = `
+            <span style="display:inline-flex;align-items:center;gap:8px;"><span style="width:14px;height:14px;border-radius:4px;background:${col};box-shadow:0 0 10px ${col};"></span><strong style="color:#fff;">${ion.id} Vacuum D₂</strong> <span style="color:var(--gold);">μΔE = ${dEHa.toFixed(5)} Ha (ruler-invariant)</span></span>
+            <span style="color:var(--emerald);">NIST: ${ion.nist.toFixed(3)} nm | TLM: ${pred.toFixed(2)} nm (${err > 0 ? '+' : ''}${err}%)</span>`;
+          ctx.clearRect(0, 0, 900, 150);
+          const g = ctx.createLinearGradient(24, 0, 876, 0);
+          g.addColorStop(0, 'rgba(148,74,248,0.28)'); g.addColorStop(0.25, 'rgba(59,130,246,0.28)');
+          g.addColorStop(0.48, 'rgba(0,255,153,0.28)'); g.addColorStop(0.65, 'rgba(250,204,21,0.28)');
+          g.addColorStop(0.84, 'rgba(255,16,32,0.28)'); g.addColorStop(1, 'rgba(155,20,38,0.28)');
+          ctx.fillStyle = g; ctx.fillRect(24, 18, 852, 102);
+          const xn = 24 + ((ion.nist - 250) / 800) * 852, xt = 24 + ((Math.min(1045, pred) - 250) / 800) * 852;
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xn, 18); ctx.lineTo(xn, 68); ctx.stroke();
+          ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xt, 70); ctx.lineTo(xt, 120); ctx.stroke();
+        };
+        document.querySelectorAll('#t2-ions .sim-chip').forEach(b => b.addEventListener('click', () => { sel = Number(b.dataset.i); render(); }));
+        document.getElementById('t2-dyn').addEventListener('click', () => { mode = 'dyn'; render(); });
+        document.getElementById('t2-frz').addEventListener('click', () => { mode = 'frozen'; render(); });
+        rulerBtn.addEventListener('click', () => { ruler = ruler === 'lowE' ? 'bareUV' : 'lowE'; render(); });
+        render();
+      }
+
+      // TAB 3: Skyrme Proton Form Factor (Bag 0.7690 / R_90 0.8532 fm) & Nuclear Integrals
+      function buildLab3(body) {
+        body.innerHTML = `
+          <div class="lab-2col">
+            <div class="lab-box">
+              <div class="lab-row"><span style="color:var(--gold);">Derived a_C = 0.7134, a_A^kin = 10.58 MeV (A* = 61.16)</span><span style="color:var(--muted);">Semi-Emp. Drop (3.42% MARE)</span></div>
+              <div class="lab-row"><label for="t3-z" style="color:var(--muted);">Atomic Number Z: <strong id="t3-zv" style="color:var(--gold);">Z = 26</strong></label><span>TLM B/A: <strong id="t3-bv" style="color:var(--emerald);">8.71 MeV</strong></span></div>
+              <input id="t3-z" type="range" min="2" max="118" value="26" class="sim-slider"/>
+              <canvas id="t3-ame" width="460" height="170" style="width:100%;height:170px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+            <div class="lab-box">
+              <div class="lab-row"><span style="color:var(--cyan);">Bag BVP r_p = 0.7690 fm | R₉₀=a: 0.8532 fm</span><span style="color:var(--muted);">e_Skyrme = 4.393</span></div>
+              <div class="lab-row"><label for="t3-idx" style="color:var(--muted);">Kelly Table Point: <strong id="t3-qv" style="color:var(--cyan);">Q² = 0.05 GeV²</strong></label><span id="t3-gv" style="color:var(--emerald);">Skyrme 0.8593 | Kelly 0.8602</span></div>
+              <input id="t3-idx" type="range" min="0" max="7" value="1" class="sim-slider"/>
+              <canvas id="t3-kel" width="380" height="170" style="width:100%;height:170px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+          </div>`;
+        const zSl = document.getElementById('t3-z'), kSl = document.getElementById('t3-idx');
+        const ba = z => { const A = Math.round(2 * z + 0.015 * Math.pow(z, 1.82)); return Math.max(5.5, (15.852 * A - 17.503 * Math.pow(A, 2 / 3) - 0.7134 * z * (z - 1) / Math.pow(A, 1 / 3) - 23.778 * Math.pow(A - 2 * z, 2) / A) / A); };
+        const uA = () => {
+          const z = Number(zSl.value), v = ba(z), ctx = document.getElementById('t3-ame').getContext('2d');
+          document.getElementById('t3-zv').textContent = `Z = ${z}`; document.getElementById('t3-bv').textContent = `${v.toFixed(2)} MeV`;
+          ctx.clearRect(0, 0, 460, 170); ctx.strokeStyle = '#00ff99'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let zi = 2; zi <= 118; zi += 2) {
+            const px = 24 + ((zi - 2) / 116) * 412, py = 148 - ((ba(zi) - 5.5) / 3.8) * 124;
+            if (zi === 2) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(24 + ((z - 2) / 116) * 412, 148 - ((v - 5.5) / 3.8) * 124, 6, 0, Math.PI * 2); ctx.fill();
+        };
+        const uK = () => {
+          const idx = Number(kSl.value), pt = KELLY_DATA[idx], ctx = document.getElementById('t3-kel').getContext('2d');
+          document.getElementById('t3-qv').textContent = `Q² = ${pt.q2.toFixed(2)} GeV²`;
+          document.getElementById('t3-gv').textContent = `Skyrme ${pt.skyrme.toFixed(4)} | Kelly ${pt.kelly.toFixed(4)}`;
+          ctx.clearRect(0, 0, 380, 170);
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.4; ctx.beginPath();
+          KELLY_DATA.forEach((d, i) => { const px = 24 + (d.q2 / 1.5) * 332, py = 148 - d.skyrme * 124; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+          ctx.stroke();
+          KELLY_DATA.forEach((d, i) => {
+            const px = 24 + (d.q2 / 1.5) * 332, py = 148 - d.kelly * 124;
+            ctx.fillStyle = i === idx ? '#ff00aa' : '#facc15';
+            ctx.beginPath(); ctx.arc(px, py, i === idx ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
+          });
+        };
+        zSl.addEventListener('input', uA); kSl.addEventListener('input', uK); uA(); uK();
+      }
+
+      // TAB 4: SU(2) Spinor Bell-CHSH Holonomy & Single-Loop Micro-CTC Filter
+      function buildLab4(body) {
+        body.innerHTML = `
+          <div class="lab-2col">
+            <div class="lab-box">
+              <div class="lab-row"><span style="color:var(--gold);">SU(2) Symplectic Trace ½Tr[Π_A ε Π_B^T ε†]</span><span style="color:var(--emerald);">P_A = P_B = ½</span></div>
+              <div class="lab-row"><label for="t4-a" style="color:var(--muted);">Alice θ_A: <strong id="t4-av" style="color:var(--cyan);">0°</strong></label><label for="t4-b" style="color:var(--muted);">Bob θ_B: <strong id="t4-bv" style="color:var(--magenta);">45°</strong></label></div>
+              <input id="t4-a" type="range" min="0" max="90" value="0" class="sim-slider"/>
+              <input id="t4-b" type="range" min="0" max="90" value="45" class="sim-slider"/>
+              <div class="lab-row"><span>E(a,b): <strong id="t4-ev" style="color:var(--gold);">−0.7071</strong></span><span>|S_CHSH|: <strong id="t4-sv" style="color:var(--emerald);">2.8284</strong></span></div>
+            </div>
+            <div class="lab-box">
+              <div class="lab-row"><label for="t4-l" style="color:var(--muted);">Single-Loop Stiffness λ̃: <strong id="t4-lv" style="color:var(--cyan);">50</strong></label><span>e^(−2λ̃): <strong id="t4-sup" style="color:var(--emerald);">3.72e-44</strong></span></div>
+              <input id="t4-l" type="range" min="1" max="50" value="50" class="sim-slider"/>
+              <canvas id="t4-cvs" width="380" height="140" style="width:100%;height:140px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+          </div>`;
+        const aSl = document.getElementById('t4-a'), bSl = document.getElementById('t4-b'), lSl = document.getElementById('t4-l');
+        const uB = () => {
+          const da = Number(aSl.value), db = Number(bSl.value), diff = Math.abs(db - da), r = diff * Math.PI / 180;
+          document.getElementById('t4-av').textContent = `${da}°`; document.getElementById('t4-bv').textContent = `${db}°`;
+          document.getElementById('t4-ev').textContent = (-Math.cos(r)).toFixed(4);
+          document.getElementById('t4-sv').textContent = Math.abs(3 * Math.cos(r) - Math.cos(3 * r)).toFixed(4);
+        };
+        const uL = () => {
+          const lam = Number(lSl.value), ctx = document.getElementById('t4-cvs').getContext('2d');
+          document.getElementById('t4-lv').textContent = `${lam}`;
+          document.getElementById('t4-sup').textContent = Math.exp(-2 * lam).toExponential(2);
+          ctx.clearRect(0, 0, 380, 140); ctx.strokeStyle = '#ff00aa'; ctx.lineWidth = 2.4; ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const u = (i / 60) * Math.PI * 2, wv = Math.exp(-lam * (1 - Math.cos(u)));
+            const px = 20 + (i / 60) * 340, py = 122 - wv * 102;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        };
+        aSl.addEventListener('input', uB); bSl.addEventListener('input', uB); lSl.addEventListener('input', uL); uB(); uL();
+      }
+
+      // TAB 5: 25-Sheet Chromatic Stack & Ott-Antonsen Quenching
+      function buildLab5(body) {
+        body.innerHTML = `
+          <div class="lab-2col">
+            <div class="lab-box">
+              <div class="lab-row"><label for="t5-n" style="color:var(--muted);">Sheet Mode n: <strong id="t5-nv" style="color:var(--emerald);">n = 12 (Resonant Baryonic Anchor)</strong></label></div>
+              <input id="t5-n" type="range" min="1" max="25" value="12" class="sim-slider"/>
+              <canvas id="t5-bars" width="520" height="170" style="width:100%;height:170px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+            <div class="lab-box">
+              <div class="kpi-grid">
+                <div class="kpi-tile"><div class="kpi-l">Locking Barrier λ_n</div><div id="t5-ev" class="kpi-v" style="color:var(--gold);">0.2875 eV (27.74 kJ/mol)</div></div>
+                <div class="kpi-tile"><div class="kpi-l">Stiffness ρ_n · Polar KL</div><div id="t5-rh" class="kpi-v" style="color:var(--cyan);">0.0833 · E_f^KL 0.5097</div></div>
+              </div>
+              <div class="lab-row" style="margin-top:6px;"><span style="color:var(--gold);">Polar Flux E_f^KL = 0.5097 (E_f = 0.4771, η = 1.3152)</span></div>
+              <div class="lab-row"><label for="t5-k" style="color:var(--muted);">Coupling K_cpl: <strong id="t5-kv" style="color:var(--cyan);">0.6600 (2K_c)</strong></label><span id="t5-dg" style="color:var(--emerald);">K = 0.7071 · Dicke 12.50×</span></div>
+              <input id="t5-k" type="range" min="10" max="120" value="66" class="sim-slider"/>
+            </div>
+          </div>`;
+        const nSl = document.getElementById('t5-n'), kSl = document.getElementById('t5-k'), ctx = document.getElementById('t5-bars').getContext('2d');
+        const NAMES = {
+          1: 'Quiescent BPS Static Floor',
+          6: 'Pre-Baryonic Viscosity Limit',
+          12: 'Resonant Baryonic Anchor',
+          13: 'Low-Impedance Detuned Sheet',
+          18: 'Non-Orientable Gravity Peak',
+          19: 'Lattice Decoherence Threshold',
+          24: 'Zero-Viscosity Superfluid',
+          25: 'Global Regulator Mode (Collective Zero Mode)'
+        };
+        const upd = () => {
+          const n = Number(nSl.value);
+          document.getElementById('t5-nv').textContent = `n = ${n}${NAMES[n] ? ` (${NAMES[n]})` : ''}`;
+          const ev = 0.023960 * n, kj = 2.3118 * n;
+          document.getElementById('t5-ev').textContent = n === 25 ? 'Collective Zero Mode (∇_μ Σ J^μ = 0)' : `${ev.toFixed(4)} eV (${kj.toFixed(2)} kJ/mol)`;
+          document.getElementById('t5-rh').textContent = `${(1 / n).toFixed(4)} · E_f^KL 0.5097`;
+          ctx.clearRect(0, 0, 520, 170);
+          for (let i = 1; i <= 25; i++) {
+            const x = 14 + (i - 1) * 19.8, bh = 16 + (i / 25) * 130;
+            ctx.fillStyle = getChromaticColor(i); ctx.globalAlpha = i === n ? 1.0 : 0.48;
+            ctx.fillRect(x, 156 - bh, 15, bh);
+            if (i === n) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(x, 156 - bh, 15, bh); }
+          }
+          ctx.globalAlpha = 1;
+          const kc = Number(kSl.value) / 100, K = kc > 0.33 ? Math.sqrt(1 - 0.33 / kc) : 0;
+          document.getElementById('t5-kv').textContent = Math.abs(kc - 0.66) < 0.005 ? '0.6600 (2K_c)' : kc.toFixed(4);
+          document.getElementById('t5-dg').textContent = `K = ${K.toFixed(4)} · Dicke ${(25 * K * K).toFixed(2)}×`;
+        };
+        nSl.addEventListener('input', upd); kSl.addEventListener('input', upd); upd();
+      }
+
+      // TAB 6: Inner-Cored Dark Wake & SI Spin-Torsion Bounce (4/(1+3w))
+      function buildLab6(body) {
+        body.innerHTML = `
+          <div class="lab-2col">
+            <div class="lab-box">
+              <div class="lab-row"><label for="t6-r" style="color:var(--muted);">Core Radius r: <strong id="t6-rv" style="color:var(--cyan);">0.05 kpc</strong></label><span id="t6-sl" style="color:var(--emerald);">γ_wake = −0.0013 (NFW −1.01)</span></div>
+              <input id="t6-r" type="range" min="1" max="100" value="5" class="sim-slider"/>
+              <canvas id="t6-cvs" width="480" height="175" style="width:100%;height:175px;background:#02040a;border-radius:10px;border:1px solid var(--border);"></canvas>
+            </div>
+            <div class="lab-box">
+              <div class="kpi-grid">
+                <div class="kpi-tile"><div class="kpi-l">SI Bounce Ratio</div><div class="kpi-v" style="color:var(--cyan);">4 / (1 + 3w) &gt; 1</div><div class="kpi-l">Dust = 4 · Radiation = 2</div></div>
+                <div class="kpi-tile"><div class="kpi-l">Sub-Planckian ε_B</div><div class="kpi-v" style="color:var(--emerald);">1.74×10⁷⁵ J/m³</div><div class="kpi-l">3.76×10⁻³⁹ ε_P ≪ 1</div></div>
+                <div class="kpi-tile"><div class="kpi-l">Dark Share (Sheets / Cal.)</div><div class="kpi-v" style="color:var(--gold);">95.8–96.0%</div><div class="kpi-l">Planck Calibrated: 95.07%</div></div>
+                <div class="kpi-tile"><div class="kpi-l">Calibrated Torsion Floor</div><div class="kpi-v" style="color:var(--violet);">1.0909e-52 m⁻²</div><div class="kpi-l">κ = Λ at Ξ₀₀ = 1 (Planck 2018)</div></div>
+              </div>
+            </div>
+          </div>`;
+        const sl = document.getElementById('t6-r'), ctx = document.getElementById('t6-cvs').getContext('2d');
+        const upd = () => {
+          const r = Number(sl.value) / 100;
+          const gw = -(2 * r * r) / (r * r + 1.9);
+          document.getElementById('t6-rv').textContent = `${r.toFixed(2)} kpc`;
+          document.getElementById('t6-sl').textContent = `γ_wake = ${gw.toFixed(4)} (NFW −1.01)`;
+          ctx.clearRect(0, 0, 480, 175);
+          // Smooth nonsingular Einstein-Cartan bounce trajectory
+          ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i <= 50; i++) {
+            const x = -2.5 + (i / 50) * 5, y = Math.tanh(x) * 0.7141;
+            const px = 28 + (i / 50) * 428, py = 88 - y * 86;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        };
+        sl.addEventListener('input', upd); upd();
+      }
+
+      /* =========================================================================
+         8. WIRE UP ALL EVENTS & INITIALIZE
+      ========================================================================= */
+      function bindEvents() {
+        document.querySelectorAll('.ms-btn').forEach(btn => {
+          const ms = MILESTONES.find(m => m.id === btn.dataset.ms);
+          btn.addEventListener('mouseenter', e => showTooltip(e, ms.info, 'Click to highlight connected causal chain'));
+          btn.addEventListener('mousemove', moveTooltip);
+          btn.addEventListener('mouseleave', hideTooltip);
+          btn.addEventListener('click', () => {
+            if (lockedMS === ms.id) { resetFocus(); return; }
+            lockedMS = ms.id; lockedNode = null; activeSet = new Set(ms.nodes);
+            document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.ms === ms.id));
+            applyHighlight(activeSet);
+            document.getElementById('ribbon-status').textContent = `Highlighted ${ms.exp} — ${ms.name}`;
+          });
+        });
+
+        document.querySelectorAll('.atlas-card').forEach(card => {
+          const id = card.dataset.id, node = NODE_MAP[id];
+          const cta = node.tier === 1 ? 'Click to lock causal conduits • Drag Root 1 to rotate 3D mesh' : 'Click to open Verification Lab simulator →';
+          card.addEventListener('mouseenter', e => {
+            showTooltip(e, node, cta);
+            if (!lockedMS && !lockedNode) applyHighlight(getCausalChain(id));
+          });
+          card.addEventListener('mousemove', moveTooltip);
+          card.addEventListener('mouseleave', () => {
+            hideTooltip();
+            if (!lockedMS && !lockedNode) applyHighlight(null);
+          });
+          card.addEventListener('click', () => {
+            if (node.tier === 1) {
+              if (lockedNode === id) resetFocus();
+              else {
+                lockedNode = id; lockedMS = null;
+                document.querySelectorAll('.ms-btn').forEach(b => b.classList.remove('active'));
+                activeSet = getCausalChain(id);
+                applyHighlight(activeSet);
+                document.getElementById('ribbon-status').textContent = `Locked causal conduits for ${node.title}`;
+              }
+            } else {
+              openLab(card.dataset.tab || node.tab);
+            }
+          });
+        });
+
+        const r1C = document.getElementById('cvs-R1');
+        r1C.addEventListener('mousedown', e => { r1Drag = true; r1LX = e.clientX; r1LY = e.clientY; });
+        window.addEventListener('mousemove', e => {
+          if (!r1Drag) return;
+          r1RotY += (e.clientX - r1LX) * 0.012;
+          r1RotX = Math.max(-1.1, Math.min(1.1, r1RotX + (e.clientY - r1LY) * 0.012));
+          r1LX = e.clientX; r1LY = e.clientY;
+        });
+        window.addEventListener('mouseup', () => { r1Drag = false; });
+
+        document.querySelectorAll('.test-badge').forEach(el => {
+          const ft = FALSIFIABLE_TESTS.find(x => x.id === el.dataset.ft);
+          el.addEventListener('mouseenter', e => showTooltip(e, {
+            kicker: 'Falsifiable Test · Paper 8', prov: ft.sig, color: '#facc15',
+            title: ft.name, metric: ft.sig, prose: ft.prose, analogy: ft.analogy, formula: ft.formula
+          }, 'Click to explore in Verification Lab →'));
+          el.addEventListener('mousemove', moveTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+          el.addEventListener('click', () => openLab(ft.tab));
+        });
+
+        document.querySelectorAll('.f-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const f = btn.dataset.filter;
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.bench-card').forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.group !== f));
+            setTimeout(drawConduits, 40);
+          });
+        });
+
+        const bPlain = document.getElementById('btn-plain'), bForm = document.getElementById('btn-formulas');
+        bPlain.addEventListener('click', () => {
+          document.body.classList.remove('show-formulas');
+          bPlain.className = 'mode-btn active-plain'; bForm.className = 'mode-btn';
+        });
+        bForm.addEventListener('click', () => {
+          document.body.classList.add('show-formulas');
+          bForm.className = 'mode-btn active-formula'; bPlain.className = 'mode-btn';
+        });
+
+        document.getElementById('btn-open-lab').addEventListener('click', () => openLab('lab1'));
+        document.getElementById('btn-reset').addEventListener('click', resetFocus);
+        document.getElementById('btn-close-lab').addEventListener('click', closeLab);
+        document.getElementById('lab-modal').addEventListener('click', e => { if (e.target.id === 'lab-modal') closeLab(); });
+        document.querySelectorAll('.lab-tab').forEach(b => b.addEventListener('click', () => renderLabTab(b.dataset.tab)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLab(); });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        buildDOM();
+        setupCanvasObservers();
+        bindEvents();
+        drawConduits();
+        requestAnimationFrame(renderLoop);
+        setTimeout(drawConduits, 200);
+
+        // Deep-link support for ?lab=lab1..lab6
+        try {
+          const initLab = new URLSearchParams(window.location.search).get('lab');
+          if (initLab && LAB_TITLES[initLab]) openLab(initLab);
+        } catch (_err) { /* ignore */ }
+      });
+
+      let rTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(rTimer);
+        rTimer = setTimeout(drawConduits, 90);
+      });
+    })();
+  </script>
+</body>
+</html>
