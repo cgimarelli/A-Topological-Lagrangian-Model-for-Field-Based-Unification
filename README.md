@@ -9,9 +9,8 @@
 [![AI Policy: No Claude](https://img.shields.io/badge/Restriction-No_Claude-1e40af?style=flat-square)](./LICENSE-NO-CLAUDE)
 
 **Author:** C. R. Gimarelli (*Independent Researcher*)  
-**Repository:** Central Research Database for the Topological Lagrangian Model (TLM)  
+**Repository:** Central Research Database for the Topological Lagrangian Model (TLM)    **DOI:** 10.5281/zenodo.25875952  
 **Interactive Web Platform:** [tlm-research-explorer.vercel.app](https://tlm-research-explorer.vercel.app/)
-**DOI:** 10.5281/zenodo.25875952
 
 > ### Upcoming Release — `01.2_Library_V2` Full Archive Posting Friday, January 1, 2027
 > The consolidated **Library v2** archive—featuring **8 unified research papers**, **high-resolution 300 dpi visual atlases**, and **companion Python verification and figure-generation suites**—is scheduled to post in full inside [`01.2_Library_V2/`](./01.2_Library_V2) on **Friday, January 1, 2027**. Meanwhile, you can explore the interactive paper catalog, equation and symbol explainers, visual galleries, and audit architecture live in the **[TLM Research Explorer](https://tlm-research-explorer.vercel.app/)**.
