@@ -1,12 +1,14 @@
 # A Topological Lagrangian Model for Field-Based Unification
 
-[![Live App: TLM Research Explorer](https://img.shields.io/badge/Live_App-TLM_Research_Explorer-1e40af?style=flat-square&logo=vercel&logoColor=white)](https://tlm-research-explorer.vercel.app/)
-[![Status: Coming Soon](https://img.shields.io/badge/01.2__Library__V2-Coming_Soon_(Friday,_Jan_1,_2027)-00f2ff?style=flat-square)](./01.2_Library_V2)
 [![Zenodo](https://img.shields.io/badge/Zenodo-Record_18056725-1e40af?style=flat-square)](https://zenodo.org/records/18056725)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--0674--4751-a6ce39?style=flat-square)](https://orcid.org/0009-0001-0674-4751)
 [![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](./LICENSE)
 [![V1 Archive: CC BY 4.0](https://img.shields.io/badge/V1_Archive-CC_BY_4.0-lightgrey?style=flat-square)](./LICENSE)
 [![AI Policy: No Claude](https://img.shields.io/badge/Restriction-No_Claude-1e40af?style=flat-square)](./LICENSE-NO-CLAUDE)
+
+[![TLM Research Explorer](https://img.shields.io/badge/Live_App-TLM_Research_Explorer-1e40af?style=flat-square)](https://tlm-research-explorer.vercel.app/)
+[![TLM Illustrated Atlas](https://img.shields.io/badge/Live_App-TLM_Illustrated_Atlas-0f766e?style=flat-square)](https://tlmillustratedatlas.vercel.app/)
+[![TLM Periodic Table & Keyboard](https://img.shields.io/badge/Live_App-TLM_Periodic_Table_%26_Keyboard-6d28d9?style=flat-square)](https://tlmperiodictableandkeyboard.vercel.app/)
 
 **Author:** C. R. Gimarelli (*Independent Researcher*)  
 **Repository:** Central Research Database for the Topological Lagrangian Model (TLM)    **DOI:** 10.5281/zenodo.25875952  
@@ -82,3 +84,8 @@ A-Topological-Lagrangian-Model-for-Field-Based-Unification/
 ├── CITATION.cff                 # Repository Citation Metadata
 ├── LICENSE                      # Directory-Specific Repository Licensing & Restrictions
 └── README.md                    # Central Research Database Overview
+### Live Interactive Web Applications
+
+[![TLM Research Explorer](https://img.shields.io/badge/Live%20App-TLM%20Research%20Explorer-1E40AF?style=for-the-badge&logo=vercel&logoColor=white)](https://tlm-research-explorer.vercel.app/)
+[![TLM Illustrated Atlas](https://img.shields.io/badge/Live%20App-TLM%20Illustrated%20Atlas-0F766E?style=for-the-badge&logo=vercel&logoColor=white)](https://tlmillustratedatlas.vercel.app/)
+[![TLM Periodic Table & Keyboard](https://img.shields.io/badge/Live%20App-TLM%20Periodic%20Table%20%26%20Keyboard-6D28D9?style=for-the-badge&logo=vercel&logoColor=white)](https://tlmperiodictableandkeyboard.vercel.app/)
